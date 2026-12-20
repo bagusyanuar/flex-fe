@@ -32,3 +32,16 @@ Every dashboard page must exist within the primary application shell, which cons
 - **Desktop:** The labelled sidebar is always visible. Grid columns should be at their maximum (e.g., 3 or 4 cols).
 - **Tablet:** Grid columns should collapse (e.g., to 2 cols).
 - **Mobile:** The sidebar collapses into a hamburger-triggered sheet. Grid columns must collapse to a single column (`grid-cols-1`).
+
+## 5. Navigation & Settings Hub Pattern (`flex-fe`)
+
+- **Lean Operational Sidebar:** Keep the primary sidebar focused on daily operations only:
+  - `Dashboard` (`/dashboard`)
+  - `Inventory` (`/inventory` — stok bahan & remnant, kartu stok/mutasi, stock opname)
+  - `Pembelian` (`/purchasing` — PO, penerimaan barang/GRN, retur pembelian)
+  - `Penjualan` (`/sales` — SO/kasir, surat jalan, invoice & piutang)
+  - `Laporan` (`/reports` — laporan stok, pembelian, penjualan, hutang/piutang)
+  - `Pengaturan` (`/settings` — hub page)
+- **Settings Hub (`/settings`):** Master data (*Master Bahan & Gudang*, *Mitra Bisnis*), RBAC, and system configuration live under `/settings/*` and are reached through the `/settings` hub page rather than top-level sidebar items.
+- **Selective Use of Hub Pages:** Not every section should become a hub page — use the hub page pattern selectively (such as `/settings` and dense multi-report/config areas). Operational sections (`Inventory`, `Pembelian`, `Penjualan`) can use direct pages, tabs, or collapsible sidebar groups as needed.
+- **Command Palette & Sub-page Breadcrumb:** Register `/settings/*` sub-routes in `CommandPalette` `extraCommands` for quick `Cmd+K` navigation, and include a clear back link / breadcrumb (`Pengaturan / <Nama Menu>`) on every `/settings/*` sub-page. Filter Settings Hub cards by RBAC permissions.

@@ -67,13 +67,13 @@ Mengakomodasi arsitektur 2 lapis (**Produk Induk** `products` + **Varian SKU** `
      - `base_uom_id` (wajib, Combobox `/uoms/lookup`; **dikunci/disabled** jika item sudah memiliki stok atau riwayat transaksi).
      - `base_sell_price` (wajib, angka `>= 0` dalam `IDR`).
      - `min_stock` (wajib, angka `>= 0` dalam `base_uom`).
-  2. **Konversi UoM (`PUT /materials/:id/conversions`)**:
-     - Tabel mini untuk satuan alternatif selain `base_uom`:
+  2. **Konversi Satuan (`PUT /materials/:id/conversions`)**:
+     - **Aturan SKU Multi-Satuan**: 1 Varian hanya memiliki **1 SKU** (mengikuti `sku` varian dasarnya). Satuan pendukung/konversi tidak memiliki SKU terpisah; di keranjang PO/SO transaksi memilih pasangan `(SKU/material_id, uom_id)`, lalu sistem mengalikan `qty × conversion_factor` untuk memotong/menambah stok gudang dalam `base_uom`.
+     - Daftar card untuk satuan alternatif selain `base_uom` (disarankan memilih satuan terkecil sebagai `base_uom` agar `conversion_factor` tetap bulat):
        - `uom_id` (Combobox `/uoms/lookup`; tidak boleh sama dengan `base_uom_id` dan tidak boleh duplikat dalam 1 SKU).
        - `conversion_factor` (wajib `> 0`, artinya `1 <uom> = X <base_uom>`).
-       - `sell_price` (opsional; jika kosong, harga otomatis mengikuti `conversion_factor × base_sell_price`).
-       - `is_default_purchase` (maksimal 1 UoM per SKU; dipakai sebagai satuan awal di keranjang Purchase).
-       - `is_default_sales` (maksimal 1 UoM per SKU; dipakai sebagai satuan awal di keranjang Sales).
+       - `sell_price` (opsional; jika kosong, harga di keranjang otomatis mengikuti `conversion_factor × base_sell_price`).
+       - `is_default_purchase` & `is_default_sales` (tetap ada di kontrak DTO sebagai `false` default; switch UI ditunda sampai ada kebutuhan/request klien).
 
 > **Catatan Fase 2:** `material_type` (`ROLL`/`SHEET`/`INK`/`CONSUMABLE`) dan form spesifikasi teknis dinamis ditunda ke Fase 2 saat fitur slitting/meteran dan batch tinta mulai diaktifkan.
 

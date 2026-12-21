@@ -74,18 +74,19 @@ export function useBrandPage() {
 			return result.data;
 		},
 		onSuccess: async (updated) => {
-			toast.success(
-				updated.status === 'ACTIVE'
-					? `Merek "${updated.name}" diaktifkan`
-					: `Merek "${updated.name}" dinonaktifkan`
-			);
+			toast.success(updated.status === 'ACTIVE' ? 'Merek diaktifkan' : 'Merek dinonaktifkan', {
+				description:
+					updated.status === 'ACTIVE'
+						? `Merek "${updated.name}" kini tersedia untuk digunakan.`
+						: `Merek "${updated.name}" dinonaktifkan dari daftar aktif.`
+			});
 			await Promise.all([
 				queryClient.invalidateQueries({ queryKey: brandKeys.lists() }),
 				queryClient.invalidateQueries({ queryKey: brandKeys.lookups() })
 			]);
 		},
 		onError: (error: Error) => {
-			toast.danger(error.message);
+			toast.danger('Gagal mengubah status merek', { description: error.message });
 		}
 	}));
 
@@ -97,7 +98,12 @@ export function useBrandPage() {
 			}
 		},
 		onSuccess: async () => {
-			toast.success('Merek berhasil dihapus');
+			const deletedName = deletingBrand?.name;
+			toast.success('Merek berhasil dihapus', {
+				description: deletedName
+					? `Merek "${deletedName}" telah dihapus dari daftar.`
+					: 'Data merek telah dihapus dari daftar.'
+			});
 			deleteOpen = false;
 			deletingBrand = null;
 			await Promise.all([
@@ -106,7 +112,7 @@ export function useBrandPage() {
 			]);
 		},
 		onError: (error: Error) => {
-			toast.danger(error.message);
+			toast.danger('Gagal menghapus merek', { description: error.message });
 		}
 	}));
 

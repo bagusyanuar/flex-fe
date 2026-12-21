@@ -4,7 +4,6 @@ export type BrandStatus = 'ACTIVE' | 'INACTIVE';
 
 export interface Brand {
 	id: string;
-	code: string;
 	name: string;
 	description: string | null;
 	status: BrandStatus;
@@ -14,17 +13,15 @@ export interface Brand {
 
 export interface BrandLookupItem {
 	id: string;
-	code: string;
 	name: string;
 }
 
 export interface BrandFormInput {
-	code: string;
 	name: string;
 	description: string;
 }
 
-export interface BrandListParams extends ListParams<'code' | 'name' | 'created_at'> {
+export interface BrandListParams extends ListParams<'name' | 'created_at'> {
 	status?: BrandStatus | 'ALL';
 }
 

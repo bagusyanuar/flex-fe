@@ -31,7 +31,6 @@ export class BrandUseCases {
 	create(input: BrandFormInput): Promise<Result<Brand>> {
 		return this.repository.create({
 			...input,
-			code: input.code.trim().toUpperCase(),
 			name: input.name.trim(),
 			description: input.description.trim()
 		});
@@ -40,7 +39,6 @@ export class BrandUseCases {
 	update(id: string, input: BrandFormInput): Promise<Result<Brand>> {
 		return this.repository.update(id, {
 			...input,
-			code: input.code.trim().toUpperCase(),
 			name: input.name.trim(),
 			description: input.description.trim()
 		});

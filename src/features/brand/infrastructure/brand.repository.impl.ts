@@ -56,7 +56,6 @@ export class HttpBrandRepository implements BrandRepository {
 	create(input: BrandFormInput): Promise<Result<Brand>> {
 		return safeApiCall(async () => {
 			const payload: UpsertBrandRequestDto = {
-				code: input.code,
 				name: input.name,
 				description: input.description || null
 			};
@@ -69,7 +68,6 @@ export class HttpBrandRepository implements BrandRepository {
 	update(id: string, input: BrandFormInput): Promise<Result<Brand>> {
 		return safeApiCall(async () => {
 			const payload: UpsertBrandRequestDto = {
-				code: input.code,
 				name: input.name,
 				description: input.description || null
 			};

@@ -68,7 +68,7 @@
 				<div class="w-full sm:max-w-xs">
 					<TextField
 						bind:value={brandPage.searchInput}
-						placeholder="Cari kode atau nama merek..."
+						placeholder="Cari nama merek..."
 						aria-label="Cari merek"
 					>
 						{#snippet prefix()}
@@ -176,7 +176,6 @@
 			<Table class="shadow-xs">
 				<TableHeader>
 					<TableRow>
-						<TableHead class="w-32">Kode</TableHead>
 						<TableHead class="w-48">Nama Merek</TableHead>
 						<TableHead class="hidden md:table-cell">Deskripsi</TableHead>
 						<TableHead class="w-36 text-center">
@@ -190,8 +189,7 @@
 				<TableBody>
 					{#each items as item (item.id)}
 						<TableRow>
-							<TableCell class="font-medium text-foreground">{item.code}</TableCell>
-							<TableCell>{item.name}</TableCell>
+							<TableCell class="font-medium text-foreground">{item.name}</TableCell>
 							<TableCell class="hidden max-w-md truncate text-foreground-muted md:table-cell">
 								{item.description ?? '-'}
 							</TableCell>

@@ -2,11 +2,6 @@ import { z } from 'zod';
 import type { BrandFormInput } from './brand.entity';
 
 export const brandFormSchema = z.object({
-	code: z
-		.string()
-		.trim()
-		.min(1, 'Kode merek wajib diisi')
-		.max(20, 'Kode merek maksimal 20 karakter'),
 	name: z
 		.string()
 		.trim()

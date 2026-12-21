@@ -4,7 +4,6 @@ import type { BrandDto, BrandLookupDto } from './brand.dto';
 
 export const brandDtoSchema = z.object({
 	id: z.string(),
-	code: z.string(),
 	name: z.string(),
 	description: z.string().nullable().optional(),
 	status: z.enum(['ACTIVE', 'INACTIVE']),
@@ -14,6 +13,5 @@ export const brandDtoSchema = z.object({
 
 export const brandLookupDtoSchema = z.object({
 	id: z.string(),
-	code: z.string(),
 	name: z.string()
 }) satisfies z.ZodType<BrandLookupDto>;

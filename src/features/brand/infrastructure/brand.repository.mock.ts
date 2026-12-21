@@ -20,7 +20,6 @@ const now = new Date();
 const INITIAL_BRANDS: Brand[] = [
 	{
 		id: '20000000-0000-4000-8000-000000000001',
-		code: 'RITRAMA',
 		name: 'Ritrama',
 		description: 'Sticker vinyl dan media cetak self-adhesive standar Eropa',
 		status: 'ACTIVE',
@@ -29,7 +28,6 @@ const INITIAL_BRANDS: Brand[] = [
 	},
 	{
 		id: '20000000-0000-4000-8000-000000000002',
-		code: 'ORACAL',
 		name: 'Oracal',
 		description: 'Sticker cutting dan wrapping premium asal Jerman',
 		status: 'ACTIVE',
@@ -38,7 +36,6 @@ const INITIAL_BRANDS: Brand[] = [
 	},
 	{
 		id: '20000000-0000-4000-8000-000000000003',
-		code: 'MAXDECAL',
 		name: 'Maxdecal',
 		description: 'Sticker vinyl dan film otomotif serta signage',
 		status: 'ACTIVE',
@@ -47,7 +44,6 @@ const INITIAL_BRANDS: Brand[] = [
 	},
 	{
 		id: '20000000-0000-4000-8000-000000000004',
-		code: 'CHINA',
 		name: 'Flexi China',
 		description: 'Bahan spanduk flexi frontlit dan backlit ekonomis',
 		status: 'ACTIVE',
@@ -56,7 +52,6 @@ const INITIAL_BRANDS: Brand[] = [
 	},
 	{
 		id: '20000000-0000-4000-8000-000000000005',
-		code: 'KOREA',
 		name: 'Flexi Korea',
 		description: 'Bahan flexi kualitas menengah ke atas dengan permukaan halus',
 		status: 'ACTIVE',
@@ -65,7 +60,6 @@ const INITIAL_BRANDS: Brand[] = [
 	},
 	{
 		id: '20000000-0000-4000-8000-000000000006',
-		code: 'JERMAN',
 		name: 'Flexi Jerman',
 		description: 'Bahan flexi heavy duty untuk billboard dan outdoor jangka panjang',
 		status: 'ACTIVE',
@@ -74,7 +68,6 @@ const INITIAL_BRANDS: Brand[] = [
 	},
 	{
 		id: '20000000-0000-4000-8000-000000000007',
-		code: 'ROLAND',
 		name: 'Roland',
 		description: 'Tinta eco-solvent dan consumables printer large format',
 		status: 'ACTIVE',
@@ -83,7 +76,6 @@ const INITIAL_BRANDS: Brand[] = [
 	},
 	{
 		id: '20000000-0000-4000-8000-000000000008',
-		code: 'MIMAKI',
 		name: 'Mimaki',
 		description: 'Tinta UV, eco-solvent, dan cairan pembersih printhead',
 		status: 'ACTIVE',
@@ -92,7 +84,6 @@ const INITIAL_BRANDS: Brand[] = [
 	},
 	{
 		id: '20000000-0000-4000-8000-000000000009',
-		code: 'AVERY',
 		name: 'Avery Dennison',
 		description: 'Media vinyl wrapping dan fleet graphics (stok lama)',
 		status: 'INACTIVE',
@@ -121,7 +112,6 @@ export class MockBrandRepository implements BrandRepository {
 		if (search) {
 			filtered = filtered.filter(
 				(item) =>
-					item.code.toLowerCase().includes(search) ||
 					item.name.toLowerCase().includes(search) ||
 					(item.description?.toLowerCase().includes(search) ?? false)
 			);
@@ -148,15 +138,12 @@ export class MockBrandRepository implements BrandRepository {
 		await sleep(100);
 		const q = search.trim().toLowerCase();
 		const active = this.items.filter(
-			(item) =>
-				item.status === 'ACTIVE' &&
-				(!q || item.code.toLowerCase().includes(q) || item.name.toLowerCase().includes(q))
+			(item) => item.status === 'ACTIVE' && (!q || item.name.toLowerCase().includes(q))
 		);
 
 		return ok(
 			active.map((item) => ({
 				id: item.id,
-				code: item.code,
 				name: item.name
 			}))
 		);
@@ -165,17 +152,18 @@ export class MockBrandRepository implements BrandRepository {
 	async create(input: BrandFormInput): Promise<Result<Brand>> {
 		await sleep(MOCK_DELAY_MS);
 
-		const duplicate = this.items.some((item) => item.code.toUpperCase() === input.code);
+		const duplicate = this.items.some(
+			(item) => item.name.toLowerCase() === input.name.toLowerCase()
+		);
 		if (duplicate) {
 			return err(
-				new AppError(`Kode merek "${input.code}" sudah digunakan.`, 'DUPLICATE_CODE', 409)
+				new AppError(`Nama merek "${input.name}" sudah digunakan.`, 'DUPLICATE_NAME', 409)
 			);
 		}
 
 		const timestamp = new Date();
 		const created: Brand = {
 			id: crypto.randomUUID(),
-			code: input.code,
 			name: input.name,
 			description: input.description || null,
 			status: 'ACTIVE',
@@ -196,17 +184,16 @@ export class MockBrandRepository implements BrandRepository {
 		}
 
 		const duplicate = this.items.some(
-			(item) => item.id !== id && item.code.toUpperCase() === input.code
+			(item) => item.id !== id && item.name.toLowerCase() === input.name.toLowerCase()
 		);
 		if (duplicate) {
 			return err(
-				new AppError(`Kode merek "${input.code}" sudah digunakan.`, 'DUPLICATE_CODE', 409)
+				new AppError(`Nama merek "${input.name}" sudah digunakan.`, 'DUPLICATE_NAME', 409)
 			);
 		}
 
 		const updated: Brand = {
 			...this.items[index],
-			code: input.code,
 			name: input.name,
 			description: input.description || null,
 			updatedAt: new Date()
@@ -242,7 +229,7 @@ export class MockBrandRepository implements BrandRepository {
 			return err(new AppError('Merek tidak ditemukan.', 'NOT_FOUND', 404));
 		}
 
-		if (target.code === 'RITRAMA' || target.code === 'ORACAL') {
+		if (target.name === 'Ritrama' || target.name === 'Oracal') {
 			return err(
 				new AppError(
 					`Merek "${target.name}" tidak dapat dihapus karena masih digunakan oleh produk aktif.`,

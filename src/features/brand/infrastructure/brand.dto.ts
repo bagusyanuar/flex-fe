@@ -1,6 +1,5 @@
 export interface BrandDto {
 	id: string;
-	code: string;
 	name: string;
 	description?: string | null;
 	status: 'ACTIVE' | 'INACTIVE';
@@ -10,12 +9,10 @@ export interface BrandDto {
 
 export interface BrandLookupDto {
 	id: string;
-	code: string;
 	name: string;
 }
 
 export interface UpsertBrandRequestDto {
-	code: string;
 	name: string;
 	description: string | null;
 }

@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/svelte-query';
+import { toast } from 'dystopia-linear-lib/components/toast';
 import { defaults, superForm } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import type { Brand } from '../../domain/brand.entity';
@@ -25,7 +26,9 @@ export function useBrandForm(options: { onSuccess: () => void }) {
 				: await brandUseCases.create(validated.data);
 
 			if (!result.ok) {
-				validated.message = result.error.message;
+				toast.danger(editingId ? 'Gagal memperbarui merek' : 'Gagal menambahkan merek', {
+					description: result.error.message
+				});
 				return;
 			}
 
@@ -34,7 +37,11 @@ export function useBrandForm(options: { onSuccess: () => void }) {
 				queryClient.invalidateQueries({ queryKey: brandKeys.lookups() })
 			]);
 
-			validated.message = editingId ? BRAND_UPDATE_SUCCESS_MESSAGE : BRAND_CREATE_SUCCESS_MESSAGE;
+			toast.success(editingId ? 'Merek diperbarui' : 'Merek ditambahkan', {
+				description: editingId
+					? `Perubahan pada merek "${result.data.name}" berhasil disimpan.`
+					: `Merek "${result.data.name}" berhasil disimpan ke daftar.`
+			});
 			options.onSuccess();
 		}
 	});
@@ -43,7 +50,6 @@ export function useBrandForm(options: { onSuccess: () => void }) {
 		editingId = null;
 		form.reset({
 			data: {
-				code: '',
 				name: '',
 				description: ''
 			}
@@ -54,7 +60,6 @@ export function useBrandForm(options: { onSuccess: () => void }) {
 		editingId = brand.id;
 		form.reset({
 			data: {
-				code: brand.code,
 				name: brand.name,
 				description: brand.description ?? ''
 			}

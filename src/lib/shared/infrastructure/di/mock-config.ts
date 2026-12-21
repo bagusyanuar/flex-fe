@@ -3,5 +3,6 @@ export const MOCK_FLAGS = {
 	user: true,
 	uom: true,
 	brand: true,
-	category: true
+	category: true,
+	material: true
 } as const;

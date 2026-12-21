@@ -1,8 +1,13 @@
+/// <reference types="vite/client" />
 /// <reference types="unplugin-icons/types/svelte" />
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
 declare global {
+	interface ImportMetaEnv {
+		readonly VITE_API_BASE_URL?: string;
+	}
+
 	namespace App {
 		// interface Error {}
 		// interface Locals {}

@@ -56,10 +56,8 @@ export class HttpUomRepository implements UomRepository {
 	create(input: UomFormInput): Promise<Result<Uom>> {
 		return safeApiCall(async () => {
 			const payload: UpsertUomRequestDto = {
-				code: input.code,
 				name: input.name,
-				description: input.description || null,
-				allow_decimal: input.allowDecimal
+				description: input.description || null
 			};
 			const response = await axiosClient.post('/uoms', payload);
 			const dto = parseApiResponse(uomDtoSchema, response.data);
@@ -70,10 +68,8 @@ export class HttpUomRepository implements UomRepository {
 	update(id: string, input: UomFormInput): Promise<Result<Uom>> {
 		return safeApiCall(async () => {
 			const payload: UpsertUomRequestDto = {
-				code: input.code,
 				name: input.name,
-				description: input.description || null,
-				allow_decimal: input.allowDecimal
+				description: input.description || null
 			};
 			const response = await axiosClient.put(`/uoms/${id}`, payload);
 			const dto = parseApiResponse(uomDtoSchema, response.data);

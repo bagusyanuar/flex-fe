@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/svelte-query';
+import { toast } from 'dystopia-linear-lib/components/toast';
 import { defaults, superForm } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import type { Uom } from '../../domain/uom.entity';
@@ -25,7 +26,9 @@ export function useUomForm(options: { onSuccess: () => void }) {
 				: await uomUseCases.create(validated.data);
 
 			if (!result.ok) {
-				validated.message = result.error.message;
+				toast.danger(editingId ? 'Gagal memperbarui satuan' : 'Gagal menambahkan satuan', {
+					description: result.error.message
+				});
 				return;
 			}
 
@@ -34,7 +37,11 @@ export function useUomForm(options: { onSuccess: () => void }) {
 				queryClient.invalidateQueries({ queryKey: uomKeys.lookups() })
 			]);
 
-			validated.message = editingId ? UOM_UPDATE_SUCCESS_MESSAGE : UOM_CREATE_SUCCESS_MESSAGE;
+			toast.success(editingId ? 'Satuan diperbarui' : 'Satuan ditambahkan', {
+				description: editingId
+					? `Perubahan pada satuan "${result.data.name}" berhasil disimpan.`
+					: `Satuan "${result.data.name}" berhasil disimpan ke daftar.`
+			});
 			options.onSuccess();
 		}
 	});
@@ -43,10 +50,8 @@ export function useUomForm(options: { onSuccess: () => void }) {
 		editingId = null;
 		form.reset({
 			data: {
-				code: '',
 				name: '',
-				description: '',
-				allowDecimal: false
+				description: ''
 			}
 		});
 	}
@@ -55,10 +60,8 @@ export function useUomForm(options: { onSuccess: () => void }) {
 		editingId = uom.id;
 		form.reset({
 			data: {
-				code: uom.code,
 				name: uom.name,
-				description: uom.description ?? '',
-				allowDecimal: uom.allowDecimal
+				description: uom.description ?? ''
 			}
 		});
 	}

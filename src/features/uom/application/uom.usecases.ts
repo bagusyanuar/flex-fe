@@ -31,7 +31,6 @@ export class UomUseCases {
 	create(input: UomFormInput): Promise<Result<Uom>> {
 		return this.repository.create({
 			...input,
-			code: input.code.trim().toUpperCase(),
 			name: input.name.trim(),
 			description: input.description.trim()
 		});
@@ -40,7 +39,6 @@ export class UomUseCases {
 	update(id: string, input: UomFormInput): Promise<Result<Uom>> {
 		return this.repository.update(id, {
 			...input,
-			code: input.code.trim().toUpperCase(),
 			name: input.name.trim(),
 			description: input.description.trim()
 		});

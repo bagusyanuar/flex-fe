@@ -74,18 +74,19 @@ export function useUomPage() {
 			return result.data;
 		},
 		onSuccess: async (updated) => {
-			toast.success(
-				updated.status === 'ACTIVE'
-					? `Satuan "${updated.code}" diaktifkan`
-					: `Satuan "${updated.code}" dinonaktifkan`
-			);
+			toast.success(updated.status === 'ACTIVE' ? 'Satuan diaktifkan' : 'Satuan dinonaktifkan', {
+				description:
+					updated.status === 'ACTIVE'
+						? `Satuan "${updated.name}" kini tersedia untuk digunakan.`
+						: `Satuan "${updated.name}" dinonaktifkan dari daftar aktif.`
+			});
 			await Promise.all([
 				queryClient.invalidateQueries({ queryKey: uomKeys.lists() }),
 				queryClient.invalidateQueries({ queryKey: uomKeys.lookups() })
 			]);
 		},
 		onError: (error: Error) => {
-			toast.danger(error.message);
+			toast.danger('Gagal mengubah status satuan', { description: error.message });
 		}
 	}));
 
@@ -97,7 +98,12 @@ export function useUomPage() {
 			}
 		},
 		onSuccess: async () => {
-			toast.success('Satuan berhasil dihapus');
+			const deletedName = deletingUom?.name;
+			toast.success('Satuan berhasil dihapus', {
+				description: deletedName
+					? `Satuan "${deletedName}" telah dihapus dari daftar.`
+					: 'Data satuan telah dihapus dari daftar.'
+			});
 			deleteOpen = false;
 			deletingUom = null;
 			await Promise.all([
@@ -106,7 +112,7 @@ export function useUomPage() {
 			]);
 		},
 		onError: (error: Error) => {
-			toast.danger(error.message);
+			toast.danger('Gagal menghapus satuan', { description: error.message });
 		}
 	}));
 

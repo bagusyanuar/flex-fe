@@ -24,7 +24,7 @@
 	bind:open
 	placement="bottom-end"
 	offset={6}
-	aria-label={`Aksi untuk ${uom.code}`}
+	aria-label={`Aksi untuk ${uom.name}`}
 	classes={{
 		trigger:
 			'size-8! shrink-0 items-center justify-center rounded-md border-0! bg-transparent! p-0! text-foreground-subtle shadow-none! hover:bg-surface-hover! hover:text-foreground!',

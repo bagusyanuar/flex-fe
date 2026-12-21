@@ -4,10 +4,8 @@ import type { UomDto, UomLookupDto } from './uom.dto';
 
 export const uomDtoSchema = z.object({
 	id: z.string(),
-	code: z.string(),
 	name: z.string(),
 	description: z.string().nullable().optional(),
-	allow_decimal: z.boolean(),
 	status: z.enum(['ACTIVE', 'INACTIVE']),
 	created_at: dateStringSchema,
 	updated_at: dateStringSchema
@@ -15,7 +13,5 @@ export const uomDtoSchema = z.object({
 
 export const uomLookupDtoSchema = z.object({
 	id: z.string(),
-	code: z.string(),
-	name: z.string(),
-	allow_decimal: z.boolean()
+	name: z.string()
 }) satisfies z.ZodType<UomLookupDto>;

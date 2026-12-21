@@ -1,22 +1,14 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { Alert } from 'dystopia-linear-lib/components/alert';
 	import { Button } from 'dystopia-linear-lib/components/button';
 	import { Dialog } from 'dystopia-linear-lib/components/dialog';
 	import { HelperText } from 'dystopia-linear-lib/components/helper-text';
 	import { Label } from 'dystopia-linear-lib/components/label';
-	import { Switch } from 'dystopia-linear-lib/components/switch';
+	import { Separator } from 'dystopia-linear-lib/components/separator';
 	import { TextField } from 'dystopia-linear-lib/components/text-field';
 	import { Textarea } from 'dystopia-linear-lib/components/textarea';
-	import { toast } from 'dystopia-linear-lib/components/toast';
-	import { Typography } from 'dystopia-linear-lib/components/typography';
-	import IconAlertCircle from '~icons/lucide/alert-circle';
 	import type { Uom } from '../../domain/uom.entity';
-	import {
-		UOM_CREATE_SUCCESS_MESSAGE,
-		UOM_UPDATE_SUCCESS_MESSAGE,
-		useUomForm
-	} from '../hooks/use-uom-form.svelte';
+	import { useUomForm } from '../hooks/use-uom-form.svelte';
 
 	interface UomFormModalProps {
 		open: boolean;
@@ -25,18 +17,11 @@
 
 	let { open = $bindable(false), uom }: UomFormModalProps = $props();
 
-	const { form, errors, enhance, message, submitting, isEditing, openCreate, openEdit } =
-		useUomForm({
-			onSuccess: () => {
-				open = false;
-			}
-		});
-
-	const errorMessage = $derived(
-		$message && $message !== UOM_CREATE_SUCCESS_MESSAGE && $message !== UOM_UPDATE_SUCCESS_MESSAGE
-			? String($message)
-			: null
-	);
+	const { form, errors, enhance, submitting, isEditing, openCreate, openEdit } = useUomForm({
+		onSuccess: () => {
+			open = false;
+		}
+	});
 
 	$effect(() => {
 		if (!open) return;
@@ -46,59 +31,28 @@
 			else openCreate();
 		});
 	});
-
-	$effect(() => {
-		if ($message === UOM_CREATE_SUCCESS_MESSAGE || $message === UOM_UPDATE_SUCCESS_MESSAGE) {
-			const msg = String($message);
-			untrack(() => {
-				toast.success(msg);
-			});
-		}
-	});
 </script>
 
-<Dialog bind:open classes={{ trigger: 'hidden', overlay: 'bg-overlay! backdrop-blur-sm' }}>
+<Dialog
+	bind:open
+	classes={{
+		trigger: 'hidden',
+		overlay: 'bg-overlay! backdrop-blur-sm',
+		content: 'p-0!',
+		title: 'px-surface py-4 pr-12',
+		body: 'mt-0!',
+		close: 'top-3 right-4'
+	}}
+>
 	{#snippet trigger()}{/snippet}
-	{#snippet title()}{isEditing ? 'Edit Satuan (UoM)' : 'Tambah Satuan (UoM)'}{/snippet}
-	{#snippet description()}
-		Atur kode satuan, nama tampilan, dan dukungan angka desimal.
-	{/snippet}
+	{#snippet title()}Form Satuan{/snippet}
 
-	<form method="POST" use:enhance novalidate class="space-y-4">
-		{#if errorMessage}
-			<Alert variant="danger">
-				{#snippet icon()}
-					<IconAlertCircle class="size-4" />
-				{/snippet}
-				{#snippet description()}
-					<Typography variant="small" as="span" class="text-inherit">
-						{errorMessage}
-					</Typography>
-				{/snippet}
-			</Alert>
-		{/if}
+	<Separator />
 
-		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+	<form method="POST" use:enhance novalidate>
+		<div class="space-y-4 p-surface">
 			<div class="space-y-1.5">
-				<Label for="uom-code">Kode Satuan</Label>
-				<TextField
-					id="uom-code"
-					name="code"
-					bind:value={$form.code}
-					placeholder="Contoh: ROLL"
-					classes={{ input: 'uppercase' }}
-					invalid={!!$errors.code}
-					disabled={$submitting}
-				/>
-				{#if $errors.code?.[0]}
-					<HelperText invalid>{$errors.code[0]}</HelperText>
-				{:else}
-					<HelperText>Otomatis huruf kapital (misal ROLL, LBR, DUS).</HelperText>
-				{/if}
-			</div>
-
-			<div class="space-y-1.5">
-				<Label for="uom-name">Nama Satuan</Label>
+				<Label for="uom-name" required>Nama</Label>
 				<TextField
 					id="uom-name"
 					name="name"
@@ -111,37 +65,27 @@
 					<HelperText invalid>{$errors.name[0]}</HelperText>
 				{/if}
 			</div>
-		</div>
 
-		<div class="space-y-1.5">
-			<Label for="uom-description">Deskripsi (Opsional)</Label>
-			<Textarea
-				id="uom-description"
-				name="description"
-				bind:value={$form.description}
-				placeholder="Keterangan penggunaan satuan..."
-				rows={3}
-				invalid={!!$errors.description}
-				disabled={$submitting}
-			/>
-			{#if $errors.description?.[0]}
-				<HelperText invalid>{$errors.description[0]}</HelperText>
-			{/if}
-		</div>
-
-		<div
-			class="flex items-center justify-between rounded-lg border border-border bg-surface-subtle p-3"
-		>
-			<div class="space-y-0.5 pr-4">
-				<Label for="uom-allow-decimal" class="cursor-pointer">Izinkan Angka Desimal</Label>
-				<Typography variant="small" as="p" class="text-foreground-subtle">
-					Aktifkan jika satuan ini boleh menggunakan jumlah pecahan (misal Meter atau Kg).
-				</Typography>
+			<div class="space-y-1.5">
+				<Label for="uom-description">Deskripsi (Opsional)</Label>
+				<Textarea
+					id="uom-description"
+					name="description"
+					bind:value={$form.description}
+					placeholder="Keterangan penggunaan satuan..."
+					rows={3}
+					invalid={!!$errors.description}
+					disabled={$submitting}
+				/>
+				{#if $errors.description?.[0]}
+					<HelperText invalid>{$errors.description[0]}</HelperText>
+				{/if}
 			</div>
-			<Switch id="uom-allow-decimal" bind:checked={$form.allowDecimal} disabled={$submitting} />
 		</div>
 
-		<div class="flex justify-end gap-cozy pt-2">
+		<Separator />
+
+		<div class="flex justify-end gap-cozy px-surface py-4">
 			<Button type="button" variant="ghost" onclick={() => (open = false)} disabled={$submitting}>
 				Batal
 			</Button>

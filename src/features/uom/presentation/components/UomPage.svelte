@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { Alert } from 'dystopia-linear-lib/components/alert';
-	import { Badge } from 'dystopia-linear-lib/components/badge';
 	import { Button } from 'dystopia-linear-lib/components/button';
 	import { Card } from 'dystopia-linear-lib/components/card';
 	import { EmptyState } from 'dystopia-linear-lib/components/empty-state';
@@ -69,7 +68,7 @@
 				<div class="w-full sm:max-w-xs">
 					<TextField
 						bind:value={uomPage.searchInput}
-						placeholder="Cari kode atau nama satuan..."
+						placeholder="Cari nama satuan..."
 						aria-label="Cari satuan"
 					>
 						{#snippet prefix()}
@@ -177,10 +176,8 @@
 			<Table class="shadow-xs">
 				<TableHeader>
 					<TableRow>
-						<TableHead class="w-28">Kode</TableHead>
 						<TableHead>Nama Satuan</TableHead>
 						<TableHead class="hidden md:table-cell">Deskripsi</TableHead>
-						<TableHead class="w-36">Desimal</TableHead>
 						<TableHead class="w-36 text-center">
 							<span class="block w-full text-center">Status</span>
 						</TableHead>
@@ -192,15 +189,9 @@
 				<TableBody>
 					{#each items as item (item.id)}
 						<TableRow>
-							<TableCell class="font-medium text-foreground">{item.code}</TableCell>
-							<TableCell>{item.name}</TableCell>
+							<TableCell class="font-medium text-foreground">{item.name}</TableCell>
 							<TableCell class="hidden max-w-md truncate text-foreground-muted md:table-cell">
 								{item.description ?? '-'}
-							</TableCell>
-							<TableCell>
-								<Badge variant={item.allowDecimal ? 'info' : 'secondary'} size="sm">
-									{item.allowDecimal ? 'Ya' : 'Bilangan Bulat'}
-								</Badge>
 							</TableCell>
 							<TableCell class="text-center">
 								<span

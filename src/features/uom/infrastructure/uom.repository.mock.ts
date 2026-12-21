@@ -20,90 +20,72 @@ const now = new Date();
 const INITIAL_UOMS: Uom[] = [
 	{
 		id: '10000000-0000-4000-8000-000000000001',
-		code: 'ROLL',
 		name: 'Roll',
 		description: 'Satuan gulungan media roll (Flexi, Vinyl, Sticker, Albatros)',
-		allowDecimal: false,
 		status: 'ACTIVE',
 		createdAt: now,
 		updatedAt: now
 	},
 	{
 		id: '10000000-0000-4000-8000-000000000002',
-		code: 'LBR',
 		name: 'Lembar',
 		description: 'Satuan lembaran media rigid/board (Akrilik, PVC Board, Impraboard)',
-		allowDecimal: false,
 		status: 'ACTIVE',
 		createdAt: now,
 		updatedAt: now
 	},
 	{
 		id: '10000000-0000-4000-8000-000000000003',
-		code: 'DUS',
 		name: 'Dus',
 		description: 'Kemasan dus besar untuk pembelian grosir dari supplier',
-		allowDecimal: false,
 		status: 'ACTIVE',
 		createdAt: now,
 		updatedAt: now
 	},
 	{
 		id: '10000000-0000-4000-8000-000000000004',
-		code: 'BOX',
 		name: 'Box',
 		description: 'Kemasan box standar untuk tinta dan consumables',
-		allowDecimal: false,
 		status: 'ACTIVE',
 		createdAt: now,
 		updatedAt: now
 	},
 	{
 		id: '10000000-0000-4000-8000-000000000005',
-		code: 'PACK',
 		name: 'Pack',
 		description: 'Kemasan pak untuk stiker lembaran atau aksesoris',
-		allowDecimal: false,
 		status: 'ACTIVE',
 		createdAt: now,
 		updatedAt: now
 	},
 	{
 		id: '10000000-0000-4000-8000-000000000006',
-		code: 'RIM',
 		name: 'Rim',
 		description: 'Satuan 500 lembar untuk media kertas/art paper',
-		allowDecimal: false,
 		status: 'ACTIVE',
 		createdAt: now,
 		updatedAt: now
 	},
 	{
 		id: '10000000-0000-4000-8000-000000000007',
-		code: 'BTL',
 		name: 'Botol',
 		description: 'Satuan kemasan botol tinta dan cairan pembersih',
-		allowDecimal: false,
 		status: 'ACTIVE',
 		createdAt: now,
 		updatedAt: now
 	},
 	{
 		id: '10000000-0000-4000-8000-000000000008',
-		code: 'PCS',
 		name: 'Pcs',
 		description: 'Satuan buah atau unit komponen/consumables',
-		allowDecimal: false,
 		status: 'ACTIVE',
 		createdAt: now,
 		updatedAt: now
 	},
 	{
 		id: '10000000-0000-4000-8000-000000000009',
-		code: 'MTR',
 		name: 'Meter',
 		description: 'Satuan panjang meter lari (disiapkan untuk kebutuhan eceran)',
-		allowDecimal: true,
 		status: 'INACTIVE',
 		createdAt: now,
 		updatedAt: now
@@ -130,7 +112,6 @@ export class MockUomRepository implements UomRepository {
 		if (search) {
 			filtered = filtered.filter(
 				(item) =>
-					item.code.toLowerCase().includes(search) ||
 					item.name.toLowerCase().includes(search) ||
 					(item.description?.toLowerCase().includes(search) ?? false)
 			);
@@ -157,17 +138,13 @@ export class MockUomRepository implements UomRepository {
 		await sleep(100);
 		const q = search.trim().toLowerCase();
 		const active = this.items.filter(
-			(item) =>
-				item.status === 'ACTIVE' &&
-				(!q || item.code.toLowerCase().includes(q) || item.name.toLowerCase().includes(q))
+			(item) => item.status === 'ACTIVE' && (!q || item.name.toLowerCase().includes(q))
 		);
 
 		return ok(
 			active.map((item) => ({
 				id: item.id,
-				code: item.code,
-				name: item.name,
-				allowDecimal: item.allowDecimal
+				name: item.name
 			}))
 		);
 	}
@@ -175,20 +152,20 @@ export class MockUomRepository implements UomRepository {
 	async create(input: UomFormInput): Promise<Result<Uom>> {
 		await sleep(MOCK_DELAY_MS);
 
-		const duplicate = this.items.some((item) => item.code.toUpperCase() === input.code);
+		const duplicate = this.items.some(
+			(item) => item.name.toLowerCase() === input.name.toLowerCase()
+		);
 		if (duplicate) {
 			return err(
-				new AppError(`Kode satuan "${input.code}" sudah digunakan.`, 'DUPLICATE_CODE', 409)
+				new AppError(`Nama satuan "${input.name}" sudah digunakan.`, 'DUPLICATE_NAME', 409)
 			);
 		}
 
 		const timestamp = new Date();
 		const created: Uom = {
 			id: crypto.randomUUID(),
-			code: input.code,
 			name: input.name,
 			description: input.description || null,
-			allowDecimal: input.allowDecimal,
 			status: 'ACTIVE',
 			createdAt: timestamp,
 			updatedAt: timestamp
@@ -207,20 +184,18 @@ export class MockUomRepository implements UomRepository {
 		}
 
 		const duplicate = this.items.some(
-			(item) => item.id !== id && item.code.toUpperCase() === input.code
+			(item) => item.id !== id && item.name.toLowerCase() === input.name.toLowerCase()
 		);
 		if (duplicate) {
 			return err(
-				new AppError(`Kode satuan "${input.code}" sudah digunakan.`, 'DUPLICATE_CODE', 409)
+				new AppError(`Nama satuan "${input.name}" sudah digunakan.`, 'DUPLICATE_NAME', 409)
 			);
 		}
 
 		const updated: Uom = {
 			...this.items[index],
-			code: input.code,
 			name: input.name,
 			description: input.description || null,
-			allowDecimal: input.allowDecimal,
 			updatedAt: new Date()
 		};
 
@@ -254,10 +229,10 @@ export class MockUomRepository implements UomRepository {
 			return err(new AppError('Satuan tidak ditemukan.', 'NOT_FOUND', 404));
 		}
 
-		if (target.code === 'ROLL' || target.code === 'LBR') {
+		if (target.name === 'Roll' || target.name === 'Lembar') {
 			return err(
 				new AppError(
-					`Satuan "${target.code}" tidak dapat dihapus karena masih digunakan oleh material aktif.`,
+					`Satuan "${target.name}" tidak dapat dihapus karena masih digunakan oleh material aktif.`,
 					'UOM_IN_USE',
 					409
 				)

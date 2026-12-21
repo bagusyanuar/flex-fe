@@ -75,9 +75,13 @@ export function useCategoryPage() {
 		},
 		onSuccess: async (updated) => {
 			toast.success(
-				updated.status === 'ACTIVE'
-					? `Kategori "${updated.name}" diaktifkan`
-					: `Kategori "${updated.name}" dinonaktifkan`
+				updated.status === 'ACTIVE' ? 'Kategori diaktifkan' : 'Kategori dinonaktifkan',
+				{
+					description:
+						updated.status === 'ACTIVE'
+							? `Kategori "${updated.name}" kini tersedia untuk digunakan.`
+							: `Kategori "${updated.name}" dinonaktifkan dari daftar aktif.`
+				}
 			);
 			await Promise.all([
 				queryClient.invalidateQueries({ queryKey: categoryKeys.lists() }),
@@ -85,7 +89,7 @@ export function useCategoryPage() {
 			]);
 		},
 		onError: (error: Error) => {
-			toast.danger(error.message);
+			toast.danger('Gagal mengubah status kategori', { description: error.message });
 		}
 	}));
 
@@ -97,7 +101,12 @@ export function useCategoryPage() {
 			}
 		},
 		onSuccess: async () => {
-			toast.success('Kategori berhasil dihapus');
+			const deletedName = deletingCategory?.name;
+			toast.success('Kategori berhasil dihapus', {
+				description: deletedName
+					? `Kategori "${deletedName}" telah dihapus dari daftar.`
+					: 'Data kategori telah dihapus dari daftar.'
+			});
 			deleteOpen = false;
 			deletingCategory = null;
 			await Promise.all([
@@ -106,7 +115,7 @@ export function useCategoryPage() {
 			]);
 		},
 		onError: (error: Error) => {
-			toast.danger(error.message);
+			toast.danger('Gagal menghapus kategori', { description: error.message });
 		}
 	}));
 

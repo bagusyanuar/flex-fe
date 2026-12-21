@@ -6,7 +6,6 @@ export interface Category {
 	id: string;
 	parentId: string | null;
 	parentName: string | null;
-	code: string;
 	name: string;
 	description: string | null;
 	status: CategoryStatus;
@@ -17,18 +16,16 @@ export interface Category {
 export interface CategoryLookupItem {
 	id: string;
 	parentId: string | null;
-	code: string;
 	name: string;
 }
 
 export interface CategoryFormInput {
 	parentId: string;
-	code: string;
 	name: string;
 	description: string;
 }
 
-export interface CategoryListParams extends ListParams<'code' | 'name' | 'created_at'> {
+export interface CategoryListParams extends ListParams<'name' | 'created_at'> {
 	status?: CategoryStatus | 'ALL';
 	parentId?: string;
 }

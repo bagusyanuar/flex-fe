@@ -6,7 +6,6 @@ export const categoryDtoSchema = z.object({
 	id: z.string(),
 	parent_id: z.string().nullable().optional(),
 	parent_name: z.string().nullable().optional(),
-	code: z.string(),
 	name: z.string(),
 	description: z.string().nullable().optional(),
 	status: z.enum(['ACTIVE', 'INACTIVE']),
@@ -17,6 +16,5 @@ export const categoryDtoSchema = z.object({
 export const categoryLookupDtoSchema = z.object({
 	id: z.string(),
 	parent_id: z.string().nullable().optional(),
-	code: z.string(),
 	name: z.string()
 }) satisfies z.ZodType<CategoryLookupDto>;

@@ -58,7 +58,6 @@ export class HttpCategoryRepository implements CategoryRepository {
 		return safeApiCall(async () => {
 			const payload: UpsertCategoryRequestDto = {
 				parent_id: input.parentId || null,
-				code: input.code,
 				name: input.name,
 				description: input.description || null
 			};
@@ -72,7 +71,6 @@ export class HttpCategoryRepository implements CategoryRepository {
 		return safeApiCall(async () => {
 			const payload: UpsertCategoryRequestDto = {
 				parent_id: input.parentId || null,
-				code: input.code,
 				name: input.name,
 				description: input.description || null
 			};

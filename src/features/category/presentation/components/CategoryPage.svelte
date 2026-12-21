@@ -68,7 +68,7 @@
 				<div class="w-full sm:max-w-xs">
 					<TextField
 						bind:value={categoryPage.searchInput}
-						placeholder="Cari kode, nama, atau induk..."
+						placeholder="Cari nama atau induk kategori..."
 						aria-label="Cari kategori"
 					>
 						{#snippet prefix()}
@@ -176,7 +176,6 @@
 			<Table class="shadow-xs">
 				<TableHeader>
 					<TableRow>
-						<TableHead class="w-36">Kode</TableHead>
 						<TableHead class="w-48">Nama Kategori</TableHead>
 						<TableHead class="hidden w-44 sm:table-cell">Induk Kategori</TableHead>
 						<TableHead class="hidden md:table-cell">Deskripsi</TableHead>
@@ -191,8 +190,7 @@
 				<TableBody>
 					{#each items as item (item.id)}
 						<TableRow>
-							<TableCell class="font-medium text-foreground">{item.code}</TableCell>
-							<TableCell>{item.name}</TableCell>
+							<TableCell class="font-medium text-foreground">{item.name}</TableCell>
 							<TableCell class="hidden text-foreground-muted sm:table-cell">
 								{item.parentName ?? '-'}
 							</TableCell>

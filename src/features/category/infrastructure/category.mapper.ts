@@ -6,7 +6,6 @@ export function mapCategoryDtoToEntity(dto: CategoryDto): Category {
 		id: dto.id,
 		parentId: dto.parent_id ?? null,
 		parentName: dto.parent_name ?? null,
-		code: dto.code,
 		name: dto.name,
 		description: dto.description ?? null,
 		status: dto.status,
@@ -19,7 +18,6 @@ export function mapCategoryLookupDtoToEntity(dto: CategoryLookupDto): CategoryLo
 	return {
 		id: dto.id,
 		parentId: dto.parent_id ?? null,
-		code: dto.code,
 		name: dto.name
 	};
 }

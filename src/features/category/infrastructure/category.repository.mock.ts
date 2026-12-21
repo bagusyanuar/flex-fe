@@ -22,7 +22,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000001',
 		parentId: null,
 		parentName: null,
-		code: 'MEDIA-ROLL',
 		name: 'Media Roll',
 		description: 'Kategori induk untuk seluruh bahan cetak gulungan/roll',
 		status: 'ACTIVE',
@@ -33,7 +32,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000002',
 		parentId: '30000000-0000-4000-8000-000000000001',
 		parentName: 'Media Roll',
-		code: 'FLEXI-BANNER',
 		name: 'Flexi & Banner',
 		description: 'Bahan spanduk frontlit, backlit, dan korea/china/jerman',
 		status: 'ACTIVE',
@@ -44,7 +42,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000003',
 		parentId: '30000000-0000-4000-8000-000000000001',
 		parentName: 'Media Roll',
-		code: 'STICKER-VINYL',
 		name: 'Sticker Vinyl',
 		description: 'Sticker ritrama, oracal, maxdecal, dan one way vision',
 		status: 'ACTIVE',
@@ -55,7 +52,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000004',
 		parentId: null,
 		parentName: null,
-		code: 'MEDIA-SHEET',
 		name: 'Media Lembaran / Board',
 		description: 'Kategori induk bahan lembaran rigid dan karton',
 		status: 'ACTIVE',
@@ -66,7 +62,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000005',
 		parentId: '30000000-0000-4000-8000-000000000004',
 		parentName: 'Media Lembaran / Board',
-		code: 'AKRILIK',
 		name: 'Akrilik Sheet',
 		description: 'Lembaran akrilik bening, susu, dan warna berbagai ketebalan',
 		status: 'ACTIVE',
@@ -77,7 +72,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000006',
 		parentId: '30000000-0000-4000-8000-000000000004',
 		parentName: 'Media Lembaran / Board',
-		code: 'PVC-BOARD',
 		name: 'PVC & Impraboard',
 		description: 'Papan PVC foam board dan impraboard',
 		status: 'ACTIVE',
@@ -88,7 +82,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000007',
 		parentId: null,
 		parentName: null,
-		code: 'TINTA',
 		name: 'Tinta & Cairan',
 		description: 'Kategori induk tinta printer digital dan cleaning solution',
 		status: 'ACTIVE',
@@ -99,7 +92,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000008',
 		parentId: '30000000-0000-4000-8000-000000000007',
 		parentName: 'Tinta & Cairan',
-		code: 'ECO-SOLVENT',
 		name: 'Tinta Eco-Solvent',
 		description: 'Tinta eco-solvent CMYK untuk printhead DX5, XP600, i3200',
 		status: 'ACTIVE',
@@ -110,7 +102,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000009',
 		parentId: null,
 		parentName: null,
-		code: 'CONSUMABLES',
 		name: 'Consumables & Finishing',
 		description: 'Mata ayam, laminating film, lem, dan perlengkapan finishing',
 		status: 'ACTIVE',
@@ -121,7 +112,6 @@ const INITIAL_CATEGORIES: Category[] = [
 		id: '30000000-0000-4000-8000-000000000010',
 		parentId: '30000000-0000-4000-8000-000000000007',
 		parentName: 'Tinta & Cairan',
-		code: 'SOLVENT-LAMA',
 		name: 'Tinta Solvent Konvensional',
 		description: 'Kategori tinta solvent seri lama (diarsipkan)',
 		status: 'INACTIVE',
@@ -175,7 +165,6 @@ export class MockCategoryRepository implements CategoryRepository {
 		if (search) {
 			filtered = filtered.filter(
 				(item) =>
-					item.code.toLowerCase().includes(search) ||
 					item.name.toLowerCase().includes(search) ||
 					(item.parentName?.toLowerCase().includes(search) ?? false) ||
 					(item.description?.toLowerCase().includes(search) ?? false)
@@ -203,16 +192,13 @@ export class MockCategoryRepository implements CategoryRepository {
 		await sleep(100);
 		const q = search.trim().toLowerCase();
 		const active = this.items.filter(
-			(item) =>
-				item.status === 'ACTIVE' &&
-				(!q || item.code.toLowerCase().includes(q) || item.name.toLowerCase().includes(q))
+			(item) => item.status === 'ACTIVE' && (!q || item.name.toLowerCase().includes(q))
 		);
 
 		return ok(
 			active.map((item) => ({
 				id: item.id,
 				parentId: item.parentId,
-				code: item.code,
 				name: item.name
 			}))
 		);
@@ -221,10 +207,12 @@ export class MockCategoryRepository implements CategoryRepository {
 	async create(input: CategoryFormInput): Promise<Result<Category>> {
 		await sleep(MOCK_DELAY_MS);
 
-		const duplicate = this.items.some((item) => item.code.toUpperCase() === input.code);
+		const duplicate = this.items.some(
+			(item) => item.name.toLowerCase() === input.name.toLowerCase()
+		);
 		if (duplicate) {
 			return err(
-				new AppError(`Kode kategori "${input.code}" sudah digunakan.`, 'DUPLICATE_CODE', 409)
+				new AppError(`Nama kategori "${input.name}" sudah digunakan.`, 'DUPLICATE_NAME', 409)
 			);
 		}
 
@@ -234,7 +222,6 @@ export class MockCategoryRepository implements CategoryRepository {
 			id: crypto.randomUUID(),
 			parentId,
 			parentName: this.resolveParentName(parentId),
-			code: input.code,
 			name: input.name,
 			description: input.description || null,
 			status: 'ACTIVE',
@@ -255,11 +242,11 @@ export class MockCategoryRepository implements CategoryRepository {
 		}
 
 		const duplicate = this.items.some(
-			(item) => item.id !== id && item.code.toUpperCase() === input.code
+			(item) => item.id !== id && item.name.toLowerCase() === input.name.toLowerCase()
 		);
 		if (duplicate) {
 			return err(
-				new AppError(`Kode kategori "${input.code}" sudah digunakan.`, 'DUPLICATE_CODE', 409)
+				new AppError(`Nama kategori "${input.name}" sudah digunakan.`, 'DUPLICATE_NAME', 409)
 			);
 		}
 
@@ -278,7 +265,6 @@ export class MockCategoryRepository implements CategoryRepository {
 			...this.items[index],
 			parentId,
 			parentName: this.resolveParentName(parentId),
-			code: input.code,
 			name: input.name,
 			description: input.description || null,
 			updatedAt: new Date()

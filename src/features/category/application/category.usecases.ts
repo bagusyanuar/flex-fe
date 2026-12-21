@@ -31,7 +31,6 @@ export class CategoryUseCases {
 	create(input: CategoryFormInput): Promise<Result<Category>> {
 		return this.repository.create({
 			parentId: input.parentId.trim(),
-			code: input.code.trim().toUpperCase(),
 			name: input.name.trim(),
 			description: input.description.trim()
 		});
@@ -40,7 +39,6 @@ export class CategoryUseCases {
 	update(id: string, input: CategoryFormInput): Promise<Result<Category>> {
 		return this.repository.update(id, {
 			parentId: input.parentId.trim(),
-			code: input.code.trim().toUpperCase(),
 			name: input.name.trim(),
 			description: input.description.trim()
 		});

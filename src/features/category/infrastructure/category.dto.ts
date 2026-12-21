@@ -2,7 +2,6 @@ export interface CategoryDto {
 	id: string;
 	parent_id?: string | null;
 	parent_name?: string | null;
-	code: string;
 	name: string;
 	description?: string | null;
 	status: 'ACTIVE' | 'INACTIVE';
@@ -13,13 +12,11 @@ export interface CategoryDto {
 export interface CategoryLookupDto {
 	id: string;
 	parent_id?: string | null;
-	code: string;
 	name: string;
 }
 
 export interface UpsertCategoryRequestDto {
 	parent_id: string | null;
-	code: string;
 	name: string;
 	description: string | null;
 }

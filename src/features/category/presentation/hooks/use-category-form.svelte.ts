@@ -1,4 +1,5 @@
 import { createQuery, useQueryClient } from '@tanstack/svelte-query';
+import { toast } from 'dystopia-linear-lib/components/toast';
 import { defaults, superForm } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import type { Category } from '../../domain/category.entity';
@@ -40,7 +41,9 @@ export function useCategoryForm(options: { onSuccess: () => void }) {
 				: await categoryUseCases.create(validated.data);
 
 			if (!result.ok) {
-				validated.message = result.error.message;
+				toast.danger(editingId ? 'Gagal memperbarui kategori' : 'Gagal menambahkan kategori', {
+					description: result.error.message
+				});
 				return;
 			}
 
@@ -49,9 +52,11 @@ export function useCategoryForm(options: { onSuccess: () => void }) {
 				queryClient.invalidateQueries({ queryKey: categoryKeys.lookups() })
 			]);
 
-			validated.message = editingId
-				? CATEGORY_UPDATE_SUCCESS_MESSAGE
-				: CATEGORY_CREATE_SUCCESS_MESSAGE;
+			toast.success(editingId ? 'Kategori diperbarui' : 'Kategori ditambahkan', {
+				description: editingId
+					? `Perubahan pada kategori "${result.data.name}" berhasil disimpan.`
+					: `Kategori "${result.data.name}" berhasil disimpan ke daftar.`
+			});
 			options.onSuccess();
 		}
 	});
@@ -61,7 +66,6 @@ export function useCategoryForm(options: { onSuccess: () => void }) {
 		form.reset({
 			data: {
 				parentId: '',
-				code: '',
 				name: '',
 				description: ''
 			}
@@ -73,7 +77,6 @@ export function useCategoryForm(options: { onSuccess: () => void }) {
 		form.reset({
 			data: {
 				parentId: category.parentId ?? '',
-				code: category.code,
 				name: category.name,
 				description: category.description ?? ''
 			}

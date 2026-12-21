@@ -25,7 +25,7 @@ Every dashboard page must exist within the primary application shell, which cons
 - All distinct pieces of information, charts, or forms within the Main Content Area must be enclosed in Cards.
 - Never let content float freely on the main background canvas.
 - Ensure all cards use the `Card` primitive's `padding` scale rather than hand-written padding classes, and follow the surface and elevation rules in [soft-minimal-saas.md](./soft-minimal-saas.md#2-surfaces--elevation).
-- **One section, one card.** Toolbars and filters belong in `CardHeader bordered`, pagination in `CardFooter bordered`, and a table sits in a `padding="none"` card so it runs edge to edge.
+- **One section, one card — except standalone `Table`.** `dystopia-linear-lib`'s `Table` already renders its own bordered surface container (`rounded-lg border border-border bg-surface`), so do **not** wrap a `Table` inside another `Card`. Keep toolbars/filters above the table and pagination/summary below the table (`gap-3` rhythm), and use `Card` for `loading`, `error`, or `empty` states.
 
 ## 4. Responsive Behavior
 
@@ -42,6 +42,6 @@ Every dashboard page must exist within the primary application shell, which cons
   - `Penjualan` (`/sales` — SO/kasir, surat jalan, invoice & piutang)
   - `Laporan` (`/reports` — laporan stok, pembelian, penjualan, hutang/piutang)
   - `Pengaturan` (`/settings` — hub page)
-- **Settings Hub (`/settings`):** Master data (*Master Bahan & Gudang*, *Mitra Bisnis*), RBAC, and system configuration live under `/settings/*` and are reached through the `/settings` hub page rather than top-level sidebar items.
+- **Settings Hub (`/settings`):** Master data (_Master Bahan & Gudang_, _Mitra Bisnis_), RBAC, and system configuration live under `/settings/*` and are reached through the `/settings` hub page rather than top-level sidebar items.
 - **Selective Use of Hub Pages:** Not every section should become a hub page — use the hub page pattern selectively (such as `/settings` and dense multi-report/config areas). Operational sections (`Inventory`, `Pembelian`, `Penjualan`) can use direct pages, tabs, or collapsible sidebar groups as needed.
 - **Command Palette & Sub-page Breadcrumb:** Register `/settings/*` sub-routes in `CommandPalette` `extraCommands` for quick `Cmd+K` navigation, and include a clear back link / breadcrumb (`Pengaturan / <Nama Menu>`) on every `/settings/*` sub-page. Filter Settings Hub cards by RBAC permissions.

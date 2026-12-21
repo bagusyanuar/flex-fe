@@ -299,6 +299,27 @@ Same division of responsibility as the local primitive: you construct the TanSta
 
 The `expandedRow` snippet only fires for rows where `row.getIsExpanded()` is true, and only if the table composes `rowExpandingFeature` — a table without it renders exactly as before, nothing to opt out of.
 
+## Table List Page & Status Chip Standard
+
+Unless a custom layout is explicitly requested, every CRUD/list page using `Table` follows the reference pattern in `src/features/uom/presentation/components/UomPage.svelte`:
+
+- **No double wrapper:** `<Table>` already includes `rounded-lg border border-border bg-surface`; never wrap `<Table>` in a `<Card>`. Use `<Card>` only for `loading` (Skeleton), `error` (Alert), and `empty` (EmptyState) branches.
+- **Toolbar & Pagination outside Table (`gap-3` balanced rhythm):**
+  - Top toolbar row: Search `TextField` on the left, primary CTA `Button` (`IconCirclePlus`) on the right.
+  - Filter row directly below Search (for small enum filters such as `Semua` / `Aktif` / `Tidak Aktif`): compact rounded pill chips (`h-7 px-2.5 gap-1 rounded-full text-xs`), no icon on `Semua`, `IconCheckCircle2` on `Aktif`, `IconCircleX` on `Tidak Aktif`. Do not render an inline toolbar refetch spinner when the table owns loading state.
+  - Footer row below Table: item count summary on the left, `Pagination` always visible on the right whenever `totalData > 0` (`totalPages={Math.max(1, meta.totalPages)}`).
+- **Status pill chip in Table cells:**
+  - Column header: `<TableHead class="w-36 text-center"><span class="block w-full text-center">Status</span></TableHead>` (wide enough for `"Tidak Aktif"` without wrapping).
+  - Cell: `<TableCell class="text-center">` with compact `rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap` pill — emerald tint (`border-emerald-500/35 bg-emerald-500/10 text-emerald-700`) + `IconCheckCircle2` for `Aktif`, red tint (`border-red-500/35 bg-red-500/10 text-red-700`) + `IconCircleX` for `Tidak Aktif`.
+
+## Table Row Action Standard (Icon-Only Vertical Ellipsis + Compact Dropdown)
+
+Unless custom inline row actions are explicitly requested, every data table's action column **must** use a single square icon-only `Dropdown` trigger (`ellipsis-vertical`) with a compact popover menu instead of showing multiple inline action buttons side-by-side:
+
+- **Column header & alignment:** `<TableHead class="w-12"><span class="sr-only">Aksi</span></TableHead>` (visually empty, accessible label) and `<TableCell class="text-center"><div class="flex justify-center">...</div></TableCell>`.
+- **Square trigger override:** `Dropdown`'s default trigger `<button>` carries padding and a border; override `classes.trigger` so it renders as a `32×32` square icon button (`size-8! ... border-0! bg-transparent! p-0! shadow-none!`), with `IconEllipsisVertical` (`~icons/lucide/ellipsis-vertical`).
+- **Compact popover density:** override `classes.content` (`w-36! p-1!`), use `text-xs font-medium` menu items with `size-3.5` icons and `px-2 py-1 gap-1.5` spacing (see `src/features/uom/presentation/components/UomRowActions.svelte` as the reference implementation).
+
 ## `cn` Comes From The Library Too
 
 `dystopia-linear-lib/utils/cn` has the identical signature to `$lib/utils`'s `cn` (`clsx` + `tailwind-merge`). Once a file is exclusively using library components, import `cn` from the library rather than the local util — it keeps one utility per dependency direction instead of two doing the same job.

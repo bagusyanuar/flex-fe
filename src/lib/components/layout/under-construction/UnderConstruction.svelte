@@ -2,14 +2,6 @@
 	import type { Component } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { Badge } from 'dystopia-linear-lib/components/badge';
-	import {
-		Breadcrumb,
-		BreadcrumbItem,
-		BreadcrumbLink,
-		BreadcrumbList,
-		BreadcrumbPage,
-		BreadcrumbSeparator
-	} from 'dystopia-linear-lib/components/breadcrumb';
 	import { Button } from 'dystopia-linear-lib/components/button';
 	import { Card, CardContent } from 'dystopia-linear-lib/components/card';
 	import { EmptyState } from 'dystopia-linear-lib/components/empty-state';
@@ -17,16 +9,10 @@
 	import IconArrowLeft from '~icons/lucide/arrow-left';
 	import IconConstruction from '~icons/lucide/construction';
 
-	export interface UnderConstructionCrumb {
-		label: string;
-		href?: string;
-	}
-
 	interface UnderConstructionProps {
 		title: string;
 		description?: string;
 		icon?: Component<{ class?: string }>;
-		breadcrumbs?: UnderConstructionCrumb[];
 		backHref?: string;
 		backLabel?: string;
 		statusLabel?: string;
@@ -37,7 +23,6 @@
 		description:
 			pageDescription = 'Halaman ini sedang disiapkan dan akan segera tersedia pada tahap pengembangan berikutnya.',
 		icon: IconComponent = IconConstruction,
-		breadcrumbs = [],
 		backHref,
 		backLabel = 'Kembali',
 		statusLabel = 'Dalam Pengembangan'
@@ -50,33 +35,6 @@
 </script>
 
 <div class="flex w-full flex-col gap-6">
-	{#if breadcrumbs.length > 0}
-		<Breadcrumb>
-			<BreadcrumbList>
-				{#each breadcrumbs as crumb, index (crumb.label)}
-					{#if index > 0}
-						<BreadcrumbSeparator />
-					{/if}
-					<BreadcrumbItem>
-						{#if crumb.href && index < breadcrumbs.length - 1}
-							<BreadcrumbLink
-								href={crumb.href}
-								onclick={(event: MouseEvent) => {
-									event.preventDefault();
-									if (crumb.href) navigateTo(crumb.href);
-								}}
-							>
-								{crumb.label}
-							</BreadcrumbLink>
-						{:else}
-							<BreadcrumbPage>{crumb.label}</BreadcrumbPage>
-						{/if}
-					</BreadcrumbItem>
-				{/each}
-			</BreadcrumbList>
-		</Breadcrumb>
-	{/if}
-
 	<Card class="border border-border bg-surface shadow-xs">
 		<CardContent class="py-12">
 			<EmptyState>

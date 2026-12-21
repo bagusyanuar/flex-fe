@@ -4,14 +4,14 @@
 	import { findSettingsHubItem } from '../settings.items';
 
 	const item = findSettingsHubItem('/settings/suppliers');
-	pageTitleStore.set(item?.title ?? 'Supplier');
+	const title = item?.title ?? 'Supplier';
+	pageTitleStore.set(title, [{ label: 'Pengaturan', href: '/settings' }, { label: title }]);
 </script>
 
 <UnderConstruction
-	title={item?.title ?? 'Supplier'}
+	{title}
 	description={item?.description}
 	icon={item?.icon}
-	breadcrumbs={[{ label: 'Pengaturan', href: '/settings' }, { label: item?.title ?? 'Supplier' }]}
 	backHref="/settings"
 	backLabel="Kembali ke Pengaturan"
 />

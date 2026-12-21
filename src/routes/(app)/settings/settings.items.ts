@@ -58,7 +58,7 @@ export const settingsHubGroups: SettingsHubGroup[] = [
 			},
 			{
 				id: 'settings:uom',
-				title: 'Satuan (UoM)',
+				title: 'Satuan',
 				description: 'Kamus satuan dasar global seperti Roll, Lembar, Dus, Box, Botol, dan Pcs.',
 				href: '/settings/uom',
 				icon: IconRuler,

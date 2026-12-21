@@ -4,17 +4,14 @@
 	import { findSettingsHubItem } from '../settings.items';
 
 	const item = findSettingsHubItem('/settings/roles');
-	pageTitleStore.set(item?.title ?? 'Role & Hak Akses');
+	const title = item?.title ?? 'Role & Hak Akses';
+	pageTitleStore.set(title, [{ label: 'Pengaturan', href: '/settings' }, { label: title }]);
 </script>
 
 <UnderConstruction
-	title={item?.title ?? 'Role & Hak Akses'}
+	{title}
 	description={item?.description}
 	icon={item?.icon}
-	breadcrumbs={[
-		{ label: 'Pengaturan', href: '/settings' },
-		{ label: item?.title ?? 'Role & Hak Akses' }
-	]}
 	backHref="/settings"
 	backLabel="Kembali ke Pengaturan"
 />

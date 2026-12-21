@@ -3,6 +3,14 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { useQueryClient } from '@tanstack/svelte-query';
+	import {
+		Breadcrumb,
+		BreadcrumbItem,
+		BreadcrumbLink,
+		BreadcrumbList,
+		BreadcrumbPage,
+		BreadcrumbSeparator
+	} from 'dystopia-linear-lib/components/breadcrumb';
 	import { Typography } from 'dystopia-linear-lib/components/typography';
 	import { authStore } from '$features/auth/presentation/auth.store.svelte';
 	import ChangePasswordModal from '$features/auth/presentation/components/ChangePasswordModal.svelte';
@@ -67,9 +75,39 @@
 	onLogout={handleLogout}
 >
 	{#snippet title()}
-		<Typography variant="h4" as="span" class="truncate text-sm font-medium text-foreground">
-			{pageTitleStore.title || 'Dashboard'}
-		</Typography>
+		{#if pageTitleStore.breadcrumbs.length > 0}
+			<Breadcrumb>
+				<BreadcrumbList>
+					{#each pageTitleStore.breadcrumbs as crumb, index (crumb.label)}
+						{#if index > 0}
+							<BreadcrumbSeparator />
+						{/if}
+						<BreadcrumbItem>
+							{#if crumb.href && index < pageTitleStore.breadcrumbs.length - 1}
+								<BreadcrumbLink
+									href={crumb.href}
+									onclick={(event: MouseEvent) => {
+										event.preventDefault();
+										if (crumb.href) {
+											// eslint-disable-next-line svelte/no-navigation-without-resolve
+											void goto(crumb.href);
+										}
+									}}
+								>
+									{crumb.label}
+								</BreadcrumbLink>
+							{:else}
+								<BreadcrumbPage>{crumb.label}</BreadcrumbPage>
+							{/if}
+						</BreadcrumbItem>
+					{/each}
+				</BreadcrumbList>
+			</Breadcrumb>
+		{:else}
+			<Typography variant="h4" as="span" class="truncate text-sm font-medium text-foreground">
+				{pageTitleStore.title || 'Dashboard'}
+			</Typography>
+		{/if}
 	{/snippet}
 
 	{@render children()}

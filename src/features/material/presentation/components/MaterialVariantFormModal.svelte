@@ -12,6 +12,7 @@
 	import { Typography } from 'dystopia-linear-lib/components/typography';
 	import IconArrowLeftRight from '~icons/lucide/arrow-left-right';
 	import IconCirclePlus from '~icons/lucide/circle-plus';
+	import IconInfo from '~icons/lucide/info';
 	import IconLock from '~icons/lucide/lock';
 	import IconSparkles from '~icons/lucide/sparkles';
 	import IconTrash2 from '~icons/lucide/trash-2';
@@ -122,6 +123,34 @@
 				</TabsList>
 
 				<TabsContent value="general" class="space-y-4">
+					<div
+						class="flex items-start gap-3 rounded-lg border border-dashed border-orange-300 bg-orange-50/80 p-3.5 dark:border-orange-500/35 dark:bg-orange-500/10"
+					>
+						<div
+							class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400"
+						>
+							<IconInfo class="size-4" />
+						</div>
+						<div class="min-w-0 space-y-1">
+							<Typography
+								variant="body"
+								as="p"
+								class="font-semibold text-orange-950! dark:text-orange-100!"
+							>
+								Panduan Memilih Satuan Dasar
+							</Typography>
+							<Typography
+								variant="small"
+								as="p"
+								class="leading-relaxed text-orange-800/90! dark:text-orange-200/80!"
+							>
+								Pilih satuan terkecil yang dipakai untuk mencatat stok dan transaksi (contoh: Meter
+								Lari, Lembar, ml, atau Pcs). Satuan kemasan yang lebih besar (seperti Roll, Pak,
+								atau Dus) dapat ditambahkan di tab Konversi Satuan agar stok tetap bulat dan akurat.
+							</Typography>
+						</div>
+					</div>
+
 					<div class="space-y-1.5">
 						<Label for="variant-product" required>Grup Produk</Label>
 						<Combobox

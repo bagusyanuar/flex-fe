@@ -28,6 +28,7 @@
 	import IconCircleX from '~icons/lucide/circle-x';
 	import IconLayers from '~icons/lucide/layers';
 	import IconPackage from '~icons/lucide/package';
+	import IconRuler from '~icons/lucide/ruler';
 	import IconSearch from '~icons/lucide/search';
 	import IconSlidersHorizontal from '~icons/lucide/sliders-horizontal';
 	import type {
@@ -42,6 +43,7 @@
 	import ProductDetailModal from './ProductDetailModal.svelte';
 	import ProductFormModal from './ProductFormModal.svelte';
 	import ProductRowActions from './ProductRowActions.svelte';
+	import VariantUomsModal from './VariantUomsModal.svelte';
 
 	const STATUS_FILTER_OPTIONS: {
 		value: MaterialStatus | 'ALL';
@@ -76,6 +78,8 @@
 			(materialPage.variantBrandFilter !== '' ? 1 : 0)
 	);
 	let variantFilterPopoverOpen = $state(false);
+	let uomsModalOpen = $state(false);
+	let selectedVariantForUoms = $state<MaterialVariant | null>(null);
 
 	const productItems = $derived(materialPage.productsQuery.data?.items ?? []);
 	const productMeta = $derived(materialPage.productsQuery.data?.meta);
@@ -405,7 +409,26 @@
 											<span class="text-xs text-foreground-subtle">{item.brandName}</span>
 										</div>
 									</TableCell>
-									<TableCell class="text-foreground-muted">{item.baseUomName}</TableCell>
+									<TableCell>
+										<button
+											type="button"
+											onclick={() => {
+												selectedVariantForUoms = item;
+												uomsModalOpen = true;
+											}}
+											aria-label="Lihat daftar satuan untuk {item.variantName}"
+											title="Lihat daftar satuan tersedia"
+											class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+										>
+											<IconRuler class="size-3 shrink-0" />
+											<span>{item.baseUomName}</span>
+											{#if item.conversions.length > 0}
+												<span class="text-[11px] font-semibold text-primary">
+													+{item.conversions.length}
+												</span>
+											{/if}
+										</button>
+									</TableCell>
 									<TableCell class="text-right font-medium text-foreground tabular-nums">
 										{currencyFormatter.format(item.baseSellPrice)}
 									</TableCell>
@@ -783,6 +806,12 @@
 	bind:open={materialPage.productDetailOpen}
 	productId={materialPage.detailProductId}
 	onAddVariant={(productId: string) => materialPage.openCreateVariantModal(productId)}
+	onEditVariant={(variant: MaterialVariant) => materialPage.openEditVariantModal(variant)}
+/>
+
+<VariantUomsModal
+	bind:open={uomsModalOpen}
+	variant={selectedVariantForUoms}
 	onEditVariant={(variant: MaterialVariant) => materialPage.openEditVariantModal(variant)}
 />
 

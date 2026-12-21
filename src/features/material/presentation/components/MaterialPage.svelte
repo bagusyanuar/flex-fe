@@ -70,6 +70,13 @@
 			materialPage.variantBrandFilter !== ''
 	);
 
+	const activeVariantFilterCount = $derived(
+		(materialPage.variantStatusFilter !== 'ALL' ? 1 : 0) +
+			(materialPage.variantCategoryFilter !== '' ? 1 : 0) +
+			(materialPage.variantBrandFilter !== '' ? 1 : 0)
+	);
+	let variantFilterPopoverOpen = $state(false);
+
 	const productItems = $derived(materialPage.productsQuery.data?.items ?? []);
 	const productMeta = $derived(materialPage.productsQuery.data?.meta);
 	const activeProductFilterCount = $derived(
@@ -173,69 +180,122 @@
 				in:fly={{ x: tabSlideDirection * 12, duration: 180, easing: cubicOut }}
 				class="flex flex-col gap-3"
 			>
-				<div class="flex flex-col gap-3">
-					<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-						<div class="w-full sm:max-w-xs">
-							<TextField
-								bind:value={materialPage.variantSearchInput}
-								placeholder="Cari SKU, nama produk, atau varian..."
-								aria-label="Cari varian SKU"
-							>
-								{#snippet prefix()}
-									<IconSearch class="size-4 text-foreground-subtle" />
-								{/snippet}
-							</TextField>
-						</div>
+				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+					<div class="w-full sm:max-w-xs">
+						<TextField
+							bind:value={materialPage.variantSearchInput}
+							placeholder="Cari SKU, nama produk, atau varian..."
+							aria-label="Cari varian SKU"
+						>
+							{#snippet prefix()}
+								<IconSearch class="size-4 text-foreground-subtle" />
+							{/snippet}
+						</TextField>
+					</div>
+
+					<div class="flex items-center justify-end gap-2">
+						<Popover
+							bind:open={variantFilterPopoverOpen}
+							placement="bottom-end"
+							classes={{
+								trigger: `relative size-10! min-w-0! justify-center! rounded-md! border! px-0! shadow-2xs! ${
+									activeVariantFilterCount > 0
+										? 'border-primary/40! bg-primary/5! text-primary! hover:bg-primary/10!'
+										: 'border-border! bg-surface! text-foreground-muted! hover:bg-surface-hover! hover:text-foreground!'
+								}`,
+								content: 'w-72! p-3!'
+							}}
+						>
+							{#snippet trigger()}
+								<IconSlidersHorizontal class="size-4" />
+								<span class="sr-only">Filter item material</span>
+								{#if activeVariantFilterCount > 0}
+									<span
+										class="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground"
+									>
+										{activeVariantFilterCount}
+									</span>
+								{/if}
+							{/snippet}
+
+							<div class="space-y-2.5">
+								<div class="flex items-center justify-between border-b border-border pb-2">
+									<Typography variant="small" as="span" class="font-semibold text-foreground">
+										Filter Item Material
+									</Typography>
+									{#if activeVariantFilterCount > 0}
+										<button
+											type="button"
+											onclick={() => {
+												materialPage.variantStatusFilter = 'ALL';
+												materialPage.variantCategoryFilter = '';
+												materialPage.variantBrandFilter = '';
+											}}
+											class="cursor-pointer text-xs font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+										>
+											Reset
+										</button>
+									{/if}
+								</div>
+
+								<div class="space-y-1">
+									<Label class="text-xs">Status</Label>
+									<div
+										class="flex flex-wrap items-center gap-1"
+										role="group"
+										aria-label="Filter status varian"
+									>
+										{#each STATUS_FILTER_OPTIONS as option (option.value)}
+											{@const isSelected = materialPage.variantStatusFilter === option.value}
+											<button
+												type="button"
+												aria-pressed={isSelected}
+												onclick={() => {
+													materialPage.variantStatusFilter = option.value;
+												}}
+												class={`inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-full border px-2 text-xs font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
+													isSelected
+														? 'border-primary bg-primary text-primary-foreground'
+														: 'border-border bg-surface text-foreground-muted hover:bg-surface-hover hover:text-foreground'
+												}`}
+											>
+												{#if option.icon}
+													<option.icon class="size-3 shrink-0" />
+												{/if}
+												<span>{option.label}</span>
+											</button>
+										{/each}
+									</div>
+								</div>
+
+								<div class="space-y-1">
+									<Label for="variant-filter-category" class="text-xs">Kategori</Label>
+									<Combobox
+										id="variant-filter-category"
+										size="sm"
+										options={categoryFilterOptions}
+										bind:value={materialPage.variantCategoryFilter}
+										placeholder="Semua Kategori"
+									/>
+								</div>
+
+								<div class="space-y-1">
+									<Label for="variant-filter-brand" class="text-xs">Brand</Label>
+									<Combobox
+										id="variant-filter-brand"
+										size="sm"
+										options={brandFilterOptions}
+										bind:value={materialPage.variantBrandFilter}
+										placeholder="Semua Brand"
+									/>
+								</div>
+							</div>
+						</Popover>
 
 						<Button onclick={() => materialPage.openCreateVariantModal()}>
 							<IconCirclePlus class="size-4" />
 							Tambah Varian
 						</Button>
-					</div>
-
-					<div class="flex flex-wrap items-center gap-2">
-						<div
-							class="flex flex-wrap items-center gap-1.5"
-							role="group"
-							aria-label="Filter status varian"
-						>
-							{#each STATUS_FILTER_OPTIONS as option (option.value)}
-								{@const isSelected = materialPage.variantStatusFilter === option.value}
-								<button
-									type="button"
-									aria-pressed={isSelected}
-									onclick={() => {
-										materialPage.variantStatusFilter = option.value;
-									}}
-									class={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
-										isSelected
-											? 'border-primary bg-primary text-primary-foreground'
-											: 'border-border bg-surface text-foreground-muted hover:bg-surface-hover hover:text-foreground'
-									}`}
-								>
-									{#if option.icon}
-										<option.icon class="size-3 shrink-0" />
-									{/if}
-									<span>{option.label}</span>
-								</button>
-							{/each}
-						</div>
-
-						<div class="w-44">
-							<Combobox
-								options={categoryFilterOptions}
-								bind:value={materialPage.variantCategoryFilter}
-								placeholder="Semua Kategori"
-							/>
-						</div>
-
-						<div class="w-40">
-							<Combobox
-								options={brandFilterOptions}
-								bind:value={materialPage.variantBrandFilter}
-								placeholder="Semua Brand"
-							/>
-						</div>
 					</div>
 				</div>
 
@@ -318,7 +378,9 @@
 								<TableHead class="hidden lg:table-cell">Kategori / Brand</TableHead>
 								<TableHead class="w-24">Satuan</TableHead>
 								<TableHead class="w-36 text-right">Harga Jual</TableHead>
-								<TableHead class="hidden w-24 text-right md:table-cell">Stok Min</TableHead>
+								<TableHead class="hidden w-24 text-center md:table-cell">
+									<span class="block w-full text-center">Stok Min</span>
+								</TableHead>
 								<TableHead class="w-36 text-center">
 									<span class="block w-full text-center">Status</span>
 								</TableHead>
@@ -348,7 +410,7 @@
 										{currencyFormatter.format(item.baseSellPrice)}
 									</TableCell>
 									<TableCell
-										class="hidden text-right text-foreground-muted tabular-nums md:table-cell"
+										class="hidden text-center text-foreground-muted tabular-nums md:table-cell"
 									>
 										{item.minStock}
 									</TableCell>

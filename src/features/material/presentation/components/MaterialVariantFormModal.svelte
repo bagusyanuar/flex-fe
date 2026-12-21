@@ -7,10 +7,10 @@
 	import { Label } from 'dystopia-linear-lib/components/label';
 	import { NumberField } from 'dystopia-linear-lib/components/number-field';
 	import { Separator } from 'dystopia-linear-lib/components/separator';
-	import { Switch } from 'dystopia-linear-lib/components/switch';
 	import { Tabs, TabsContent, TabsList, TabsTrigger } from 'dystopia-linear-lib/components/tabs';
 	import { TextField } from 'dystopia-linear-lib/components/text-field';
 	import { Typography } from 'dystopia-linear-lib/components/typography';
+	import IconArrowLeftRight from '~icons/lucide/arrow-left-right';
 	import IconCirclePlus from '~icons/lucide/circle-plus';
 	import IconLock from '~icons/lucide/lock';
 	import IconSparkles from '~icons/lucide/sparkles';
@@ -49,10 +49,15 @@
 		openEdit,
 		addConversionRow,
 		removeConversionRow,
-		setDefaultPurchase,
-		setDefaultSales,
 		suggestSku
 	} = variantForm;
+
+	function getConversionPreview(uomId: string, factor: number): string {
+		const uomName = uomOptions.find((u) => u.value === uomId)?.label;
+		if (!uomName) return '';
+		if (factor > 0) return `1 ${uomName} = ${factor} ${selectedBaseUomName}`;
+		return uomName;
+	}
 
 	const productOptions: ComboboxOption<string>[] = $derived(
 		(productLookupQuery.data ?? []).map((p) => ({
@@ -112,7 +117,7 @@
 				<TabsList class="mb-4 w-full">
 					<TabsTrigger value="general">Info Utama</TabsTrigger>
 					<TabsTrigger value="conversions">
-						Konversi UoM ({$form.conversions.length})
+						Konversi Satuan ({$form.conversions.length})
 					</TabsTrigger>
 				</TabsList>
 
@@ -128,7 +133,7 @@
 							disabled={$submitting || variantForm.isEditing}
 						/>
 						{#if $errors.productId?.[0]}
-							<HelperText invalid>{$errors.productId[0]}</HelperText>
+							<HelperText invalid class="text-xs">{$errors.productId[0]}</HelperText>
 						{/if}
 					</div>
 
@@ -156,7 +161,7 @@
 								disabled={$submitting}
 							/>
 							{#if $errors.sku?.[0]}
-								<HelperText invalid>{$errors.sku[0]}</HelperText>
+								<HelperText invalid class="text-xs">{$errors.sku[0]}</HelperText>
 							{/if}
 						</div>
 
@@ -171,7 +176,7 @@
 								disabled={$submitting}
 							/>
 							{#if $errors.variantName?.[0]}
-								<HelperText invalid>{$errors.variantName[0]}</HelperText>
+								<HelperText invalid class="text-xs">{$errors.variantName[0]}</HelperText>
 							{/if}
 						</div>
 					</div>
@@ -193,11 +198,11 @@
 								disabled={$submitting || variantForm.hasTransactions}
 							/>
 							{#if variantForm.hasTransactions}
-								<HelperText>
+								<HelperText class="text-xs">
 									Satuan dasar terkunci karena item sudah memiliki stok/transaksi.
 								</HelperText>
 							{:else if $errors.baseUomId?.[0]}
-								<HelperText invalid>{$errors.baseUomId[0]}</HelperText>
+								<HelperText invalid class="text-xs">{$errors.baseUomId[0]}</HelperText>
 							{/if}
 						</div>
 
@@ -219,7 +224,7 @@
 								{/snippet}
 							</NumberField>
 							{#if $errors.baseSellPrice?.[0]}
-								<HelperText invalid>{$errors.baseSellPrice[0]}</HelperText>
+								<HelperText invalid class="text-xs">{$errors.baseSellPrice[0]}</HelperText>
 							{/if}
 						</div>
 
@@ -234,29 +239,48 @@
 								disabled={$submitting}
 							/>
 							{#if $errors.minStock?.[0]}
-								<HelperText invalid>{$errors.minStock[0]}</HelperText>
+								<HelperText invalid class="text-xs">{$errors.minStock[0]}</HelperText>
 							{/if}
 						</div>
 					</div>
 				</TabsContent>
 
 				<TabsContent value="conversions" class="space-y-4">
-					<div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-						<div>
-							<Typography variant="body" as="p" class="font-medium text-foreground">
-								Satuan Konversi Alternatif
-							</Typography>
-							<Typography variant="small" as="p" class="text-foreground-subtle">
-								Atur konversi dari satuan lain ke {selectedBaseUomName} (contoh: 1 Dus = 4 Roll).
-							</Typography>
+					<div
+						class="flex flex-col gap-3 rounded-lg border border-dashed border-orange-300 bg-orange-50/80 p-3.5 sm:flex-row sm:items-start sm:justify-between dark:border-orange-500/35 dark:bg-orange-500/10"
+					>
+						<div class="flex min-w-0 items-start gap-3">
+							<div
+								class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400"
+							>
+								<IconArrowLeftRight class="size-4" />
+							</div>
+							<div class="min-w-0 space-y-1">
+								<Typography
+									variant="body"
+									as="p"
+									class="font-semibold text-orange-950! dark:text-orange-100!"
+								>
+									Satuan Konversi Alternatif
+								</Typography>
+								<Typography
+									variant="small"
+									as="p"
+									class="leading-relaxed text-orange-800/90! dark:text-orange-200/80!"
+								>
+									Tambahkan satuan kemasan pendukung (seperti Pak, Dus, atau Roll) di luar {selectedBaseUomName}
+									untuk pembelian (PO) maupun penjualan grosir. Stok gudang tetap tercatat dalam {selectedBaseUomName},
+									dan harga jual per kemasan dapat diisi khusus atau dihitung otomatis.
+								</Typography>
+							</div>
 						</div>
 
 						<Button
 							type="button"
-							variant="outline"
 							size="sm"
 							disabled={$submitting}
 							onclick={addConversionRow}
+							class="shrink-0"
 						>
 							<IconCirclePlus class="size-4" />
 							Tambah Konversi
@@ -264,7 +288,7 @@
 					</div>
 
 					{#if typeof $errors.conversions?._errors?.[0] === 'string'}
-						<HelperText invalid>{$errors.conversions._errors[0]}</HelperText>
+						<HelperText invalid class="text-xs">{$errors.conversions._errors[0]}</HelperText>
 					{/if}
 
 					{#if $form.conversions.length === 0}
@@ -276,90 +300,102 @@
 					{:else}
 						<div class="space-y-3">
 							{#each $form.conversions as conv, index (index)}
-								<div class="rounded-lg border border-border bg-surface p-3.5">
-									<div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
-										<div class="space-y-1 sm:col-span-4">
-											<Label required>Satuan</Label>
-											<Combobox
-												options={uomOptions.filter((u) => u.value !== $form.baseUomId)}
-												bind:value={conv.uomId}
-												placeholder="Pilih UoM..."
-												disabled={$submitting}
-											/>
-											{#if $errors.conversions?.[index]?.uomId?.[0]}
-												<HelperText invalid>{$errors.conversions[index].uomId[0]}</HelperText>
+								<div
+									class="overflow-hidden rounded-lg border border-border bg-surface transition-colors focus-within:border-primary/40"
+								>
+									<!-- Card Header Strip -->
+									<div
+										class="flex items-center justify-between gap-2 border-b border-border bg-surface-subtle/60 px-3.5 py-2"
+									>
+										<div class="flex min-w-0 items-center gap-2">
+											<span
+												class="inline-flex h-7 shrink-0 items-center rounded-md border border-border bg-surface px-2 text-xs font-medium text-foreground-muted"
+											>
+												#{index + 1}
+											</span>
+											{#if getConversionPreview(conv.uomId, conv.conversionFactor)}
+												<Typography
+													variant="small"
+													as="span"
+													class="truncate font-medium text-foreground!"
+												>
+													{getConversionPreview(conv.uomId, conv.conversionFactor)}
+												</Typography>
+											{:else}
+												<Typography
+													variant="small"
+													as="span"
+													class="truncate text-foreground-subtle!"
+												>
+													Konversi baru
+												</Typography>
 											{/if}
 										</div>
 
-										<div class="space-y-1 sm:col-span-3">
-											<Label required>Isi ({selectedBaseUomName})</Label>
-											<NumberField
-												value={conv.conversionFactor}
-												onValueChange={(v) => (conv.conversionFactor = v ?? 0)}
-												placeholder="1"
-												disabled={$submitting}
-											/>
-											{#if $errors.conversions?.[index]?.conversionFactor?.[0]}
-												<HelperText invalid>
-													{$errors.conversions[index].conversionFactor[0]}
-												</HelperText>
-											{/if}
-										</div>
-
-										<div class="space-y-1 sm:col-span-4">
-											<Label>Harga Jual (Opsional)</Label>
-											<NumberField
-												thousandSeparator
-												value={conv.sellPrice ?? undefined}
-												onValueChange={(v) => (conv.sellPrice = v ?? null)}
-												placeholder="Otomatis"
-												disabled={$submitting}
-											>
-												{#snippet prefix()}
-													<Typography variant="small" as="span" class="text-foreground-subtle">
-														Rp
-													</Typography>
-												{/snippet}
-											</NumberField>
-										</div>
-
-										<div class="flex items-end justify-end sm:col-span-1">
-											<Button
-												type="button"
-												variant="ghost"
-												size="sm"
-												aria-label="Hapus konversi"
-												disabled={$submitting}
-												onclick={() => removeConversionRow(index)}
-												class="text-danger hover:bg-danger/10 hover:text-danger"
-											>
-												<IconTrash2 class="size-4" />
-											</Button>
-										</div>
+										<Button
+											type="button"
+											variant="ghost"
+											size="sm"
+											aria-label={`Hapus konversi #${index + 1}`}
+											title={`Hapus konversi #${index + 1}`}
+											disabled={$submitting}
+											onclick={() => removeConversionRow(index)}
+											class="size-7 shrink-0 p-0! text-danger hover:bg-danger/10 hover:text-danger"
+										>
+											<IconTrash2 class="size-4" />
+										</Button>
 									</div>
 
-									<div class="mt-3 flex flex-wrap items-center gap-6 border-t border-border pt-2.5">
-										<label
-											class="flex cursor-pointer items-center gap-2 text-xs text-foreground-muted"
-										>
-											<Switch
-												checked={conv.isDefaultPurchase}
-												disabled={$submitting}
-												onchange={(e) => setDefaultPurchase(index, e.currentTarget.checked)}
-											/>
-											<span>Default Pembelian (PO)</span>
-										</label>
+									<!-- Card Body -->
+									<div class="p-3.5">
+										<div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+											<div class="space-y-1">
+												<Label required>Satuan</Label>
+												<Combobox
+													options={uomOptions.filter((u) => u.value !== $form.baseUomId)}
+													bind:value={conv.uomId}
+													placeholder="Pilih UoM..."
+													disabled={$submitting}
+												/>
+												{#if $errors.conversions?.[index]?.uomId?.[0]}
+													<HelperText invalid class="text-xs">
+														{$errors.conversions[index].uomId[0]}
+													</HelperText>
+												{/if}
+											</div>
 
-										<label
-											class="flex cursor-pointer items-center gap-2 text-xs text-foreground-muted"
-										>
-											<Switch
-												checked={conv.isDefaultSales}
-												disabled={$submitting}
-												onchange={(e) => setDefaultSales(index, e.currentTarget.checked)}
-											/>
-											<span>Default Penjualan (SO)</span>
-										</label>
+											<div class="space-y-1">
+												<Label required>Isi ({selectedBaseUomName})</Label>
+												<NumberField
+													value={conv.conversionFactor}
+													onValueChange={(v) => (conv.conversionFactor = v ?? 0)}
+													placeholder="1"
+													disabled={$submitting}
+												/>
+												{#if $errors.conversions?.[index]?.conversionFactor?.[0]}
+													<HelperText invalid class="text-xs">
+														{$errors.conversions[index].conversionFactor[0]}
+													</HelperText>
+												{/if}
+											</div>
+
+											<div class="space-y-1">
+												<Label>Harga Jual (Opsional)</Label>
+												<NumberField
+													thousandSeparator
+													value={conv.sellPrice ?? undefined}
+													onValueChange={(v) => (conv.sellPrice = v ?? null)}
+													placeholder="Otomatis"
+													disabled={$submitting}
+												>
+													{#snippet prefix()}
+														<Typography variant="small" as="span" class="text-foreground-subtle">
+															Rp
+														</Typography>
+													{/snippet}
+												</NumberField>
+											</div>
+										</div>
 									</div>
 								</div>
 							{/each}

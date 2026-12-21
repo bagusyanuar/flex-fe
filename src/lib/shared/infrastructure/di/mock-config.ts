@@ -4,5 +4,6 @@ export const MOCK_FLAGS = {
 	uom: true,
 	brand: true,
 	category: true,
-	material: true
+	material: true,
+	supplier: true
 } as const;

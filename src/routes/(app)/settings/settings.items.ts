@@ -1,5 +1,7 @@
 import type { Component } from 'svelte';
+import IconAward from '~icons/lucide/award';
 import IconBuilding2 from '~icons/lucide/building-2';
+import IconFolderTree from '~icons/lucide/folder-tree';
 import IconLayers from '~icons/lucide/layers';
 import IconRuler from '~icons/lucide/ruler';
 import IconShieldCheck from '~icons/lucide/shield-check';
@@ -31,18 +33,33 @@ export const settingsHubGroups: SettingsHubGroup[] = [
 		items: [
 			{
 				id: 'settings:materials',
-				title: 'Material & Varian',
+				title: 'Katalog Material',
 				description:
-					'Katalog media roll, lembaran, tinta, kategori, brand, spesifikasi teknis, dan batas stok minimum.',
+					'Produk induk, varian SKU (roll, lembaran, tinta), spesifikasi teknis, harga jual, dan konversi UoM.',
 				href: '/settings/materials',
 				icon: IconLayers,
-				keywords: ['material', 'bahan', 'roll', 'lembar', 'tinta', 'kategori', 'brand', 'sku']
+				keywords: ['material', 'produk', 'varian', 'bahan', 'roll', 'lembar', 'tinta', 'sku']
+			},
+			{
+				id: 'settings:categories',
+				title: 'Kategori',
+				description: 'Pengelompokan hierarki kategori bahan digital printing beserta sub-kategori.',
+				href: '/settings/categories',
+				icon: IconFolderTree,
+				keywords: ['kategori', 'category', 'grup', 'hierarki']
+			},
+			{
+				id: 'settings:brands',
+				title: 'Merek (Brand)',
+				description: 'Daftar merek atau pabrikan bahan seperti Ritrama, Oracal, dan lainnya.',
+				href: '/settings/brands',
+				icon: IconAward,
+				keywords: ['brand', 'merek', 'pabrikan', 'ritrama', 'oracal']
 			},
 			{
 				id: 'settings:uom',
-				title: 'Satuan (UoM) & Konversi',
-				description:
-					'Definisi satuan dasar dan rasio konversi satuan beli maupun jual antar kemasan.',
+				title: 'Satuan (UoM)',
+				description: 'Kamus satuan dasar global seperti Roll, Lembar, Dus, Box, Botol, dan Pcs.',
 				href: '/settings/uom',
 				icon: IconRuler,
 				keywords: ['satuan', 'uom', 'konversi', 'roll', 'dus', 'box', 'lembar']

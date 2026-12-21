@@ -1,17 +1,11 @@
 <script lang="ts">
-	import { UnderConstruction } from '$lib/components/layout/under-construction';
+	import CustomerPage from '$features/customer/presentation/components/CustomerPage.svelte';
 	import { pageTitleStore } from '$lib/shared/presentation/page-title.store.svelte';
-	import { findSettingsHubItem } from '../settings.items';
 
-	const item = findSettingsHubItem('/settings/customers');
-	const title = item?.title ?? 'Customer B2B';
-	pageTitleStore.set(title, [{ label: 'Pengaturan', href: '/settings' }, { label: title }]);
+	pageTitleStore.set('Customer B2B', [
+		{ label: 'Pengaturan', href: '/settings' },
+		{ label: 'Customer B2B' }
+	]);
 </script>
 
-<UnderConstruction
-	{title}
-	description={item?.description}
-	icon={item?.icon}
-	backHref="/settings"
-	backLabel="Kembali ke Pengaturan"
-/>
+<CustomerPage />

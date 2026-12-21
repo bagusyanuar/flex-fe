@@ -79,7 +79,7 @@ Mengakomodasi arsitektur 2 lapis (`products` + `materials`) dalam 1 halaman deng
 | Sub-Modul    | Endpoint Utama                                                                                                          |  Status `MOCK_FLAGS`  |
 | :----------- | :---------------------------------------------------------------------------------------------------------------------- | :-------------------: |
 | `uom`        | `GET/POST /uoms`, `GET /uoms/lookup`, `PUT/PATCH/DELETE /uoms/:id`                                                      | `true` (Selesai Mock) |
-| `categories` | `GET/POST /categories`, `GET /categories/lookup`, `PUT/PATCH/DELETE /categories/:id`                                    | `true` (Belum dibuat) |
+| `categories` | `GET/POST /categories`, `GET /categories/lookup`, `PUT/PATCH/DELETE /categories/:id`                                    | `true` (Selesai Mock) |
 | `brands`     | `GET/POST /brands`, `GET /brands/lookup`, `PUT/PATCH/DELETE /brands/:id`                                                | `true` (Selesai Mock) |
 | `products`   | `GET/POST /products`, `GET /products/lookup`, `GET/PUT/PATCH/DELETE /products/:id`                                      | `true` (Belum dibuat) |
 | `materials`  | `GET/POST /materials`, `GET /materials/lookup`, `GET/PUT/PATCH/DELETE /materials/:id`, `PUT /materials/:id/conversions` | `true` (Belum dibuat) |

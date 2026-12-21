@@ -272,11 +272,13 @@ Mount `<Toaster />` once (root layout, same place the local `Toaster.svelte` sit
 ```ts
 import { toast } from 'dystopia-linear-lib/components/toast';
 
-toast.success('Area berhasil ditambahkan');
+toast.success('Satuan ditambahkan', {
+	description: 'Satuan "Roll" berhasil disimpan ke daftar.'
+});
 toast.danger('Gagal memuat data', { description: error.message });
 ```
 
-`toast.message` / `.success` / `.warning` / `.danger` each return the new toast's id, for a manual `toast.dismiss(id)`. This replaces the local `toast.store.svelte.ts` — don't run both stores at once, they'd render two independent toast queues.
+For CRUD feedback (create, update, status toggle, delete), always pass both `title` and `{ description }` so the user gets clear context instead of a single-line title. `toast.message` / `.success` / `.warning` / `.danger` each return the new toast's id, for a manual `toast.dismiss(id)`. This replaces the local `toast.store.svelte.ts` — don't run both stores at once, they'd render two independent toast queues.
 
 ## `DataTable` Never Calls `createTable` For You
 
@@ -325,6 +327,16 @@ Unless custom inline row actions are explicitly requested, every data table's ac
 - **Column header & alignment:** `<TableHead class="w-12"><span class="sr-only">Aksi</span></TableHead>` (visually empty, accessible label) and `<TableCell class="text-center"><div class="flex justify-center">...</div></TableCell>`.
 - **Square trigger override:** `Dropdown`'s default trigger `<button>` carries padding and a border; override `classes.trigger` so it renders as a `32×32` square icon button (`size-8! ... border-0! bg-transparent! p-0! shadow-none!`), with `IconEllipsisVertical` (`~icons/lucide/ellipsis-vertical`).
 - **Compact popover density:** override `classes.content` (`w-36! p-1!`), use `text-xs font-medium` menu items with `size-3.5` icons and `px-2 py-1 gap-1.5` spacing (see `src/features/uom/presentation/components/UomRowActions.svelte` as the reference implementation).
+
+## Form Modal & Delete Confirmation Dialog Standard
+
+- **Form Modal (`Dialog` with full-width header/body/footer dividers):** Follow `src/features/uom/presentation/components/UomFormModal.svelte`:
+  - Header shows only `{#snippet title()}` (omit `{#snippet description()}`), with `classes={{ trigger: 'hidden', overlay: 'bg-overlay! backdrop-blur-sm', content: 'p-0!', title: 'px-surface py-4 pr-12', body: 'mt-0!', close: 'top-3 right-4' }}`.
+  - Separate header, form body (`space-y-4 p-surface`), and footer (`flex justify-end gap-cozy px-surface py-4`) with full-width `<Separator />` components.
+  - Mark required fields with `<Label required>` (`*`).
+  - Report submit/API errors via `toast.danger(title, { description })` rather than an inline `<Alert>` banner above the form (keep `<HelperText invalid>` for per-field validation).
+- **Delete Confirmation Dialog:** Follow `src/features/uom/presentation/components/UomDeleteDialog.svelte`:
+  - Use `classes={{ trigger: 'hidden', overlay: 'bg-overlay! backdrop-blur-sm', title: 'relative pl-13', description: 'pl-13' }}` with a `size-10 rounded-lg border border-danger/20 bg-danger/10 text-danger` `IconTrash2` badge positioned at `top-0.5 left-0` inside `{#snippet title()}` beside the title and description.
 
 ## `cn` Comes From The Library Too
 

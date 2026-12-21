@@ -46,14 +46,16 @@ Mengikuti pola **Lean Operational Sidebar** dan **Settings Hub** pada [layout-st
 
 Seluruh sub-halaman di bawah `/settings/*` wajib memiliki breadcrumb/back-link (`Pengaturan / <Nama Menu>`) dan didaftarkan ke `extraCommands` di `CommandPalette` (`Cmd+K`).
 
-| Route                 | Isi / Fitur                                    | Modul BE Terkait |
-| :-------------------- | :--------------------------------------------- | :--------------- |
-| `/settings/materials` | Katalog Material & Varian, Kategori, Brand     | `material`       |
-| `/settings/uom`       | Daftar Satuan (UoM) & Rasio Konversi           | `uom`            |
-| `/settings/suppliers` | Data Master Supplier                           | `supplier`       |
-| `/settings/customers` | Data Master Customer B2B                       | `customer`       |
-| `/settings/users`     | Manajemen Pengguna & Reset Password            | `user`           |
-| `/settings/roles`     | Manajemen Role & Permission Checklist (`RBAC`) | `rbac`           |
+| Route                  | Isi / Fitur                                                        | Modul BE Terkait |
+| :--------------------- | :----------------------------------------------------------------- | :--------------- |
+| `/settings/materials`  | Katalog Produk Induk, Varian SKU, Spesifikasi Teknis, Konversi UoM | `material`       |
+| `/settings/categories` | Hierarki Kategori Bahan Digital Printing                           | `material`       |
+| `/settings/brands`     | Daftar Merek / Brand Bahan                                         | `material`       |
+| `/settings/uom`        | Kamus Satuan Global (`ROLL`, `DUS`, `LEMBAR`, dll.)                | `uom`            |
+| `/settings/suppliers`  | Data Master Supplier                                               | `supplier`       |
+| `/settings/customers`  | Data Master Customer B2B                                           | `customer`       |
+| `/settings/users`      | Manajemen Pengguna & Reset Password                                | `user`           |
+| `/settings/roles`      | Manajemen Role & Permission Checklist (`RBAC`)                     | `rbac`           |
 
 > **Catatan Tuning UI (Pending):** Layout `/settings` hub page saat ini masih perlu di-tuning lebih lanjut di iterasi berikutnya (terutama komposisi dan karakter visual kartu agar tidak terasa generik).
 
@@ -80,14 +82,14 @@ Seluruh sub-halaman di bawah `/settings/*` wajib memiliki breadcrumb/back-link (
 
 Spec detail per modul dibuat tepat sebelum modul tersebut mulai dikerjakan.
 
-| Urutan | Modul FE           | PRD BE Terkait                                                       | Dokumen FE Spec                      |    Status    |
-| :----: | :----------------- | :------------------------------------------------------------------- | :----------------------------------- | :----------: |
-|   1    | `auth` & `user`    | [auth-user.md](../../../flex-be/docs/prd/modules/auth-user.md)       | [auth-user.md](modules/auth-user.md) |  Spec Siap   |
-|   2    | `rbac`             | [rbac.md](../../../flex-be/docs/prd/modules/rbac.md)                 | `modules/rbac.md`                    | Belum dibuat |
-|   3    | `material` & `uom` | [material-uom.md](../../../flex-be/docs/prd/modules/material-uom.md) | `modules/material-uom.md`            | Belum dibuat |
-|   4    | `supplier`         | [supplier.md](../../../flex-be/docs/prd/modules/supplier.md)         | `modules/supplier.md`                | Belum dibuat |
-|   5    | `customer`         | [customer.md](../../../flex-be/docs/prd/modules/customer.md)         | `modules/customer.md`                | Belum dibuat |
-|   6    | `inventory`        | [inventory.md](../../../flex-be/docs/prd/modules/inventory.md)       | `modules/inventory.md`               | Belum dibuat |
-|   7    | `purchase`         | [purchase.md](../../../flex-be/docs/prd/modules/purchase.md)         | `modules/purchase.md`                | Belum dibuat |
-|   8    | `sales`            | [sales.md](../../../flex-be/docs/prd/modules/sales.md)               | `modules/sales.md`                   | Belum dibuat |
-|   9    | `dashboard`        | Agregasi `inventory`, `purchase`, `sales`                            | `modules/dashboard.md`               | Belum dibuat |
+| Urutan | Modul FE           | PRD BE Terkait                                                       | Dokumen FE Spec                            |    Status    |
+| :----: | :----------------- | :------------------------------------------------------------------- | :----------------------------------------- | :----------: |
+|   1    | `auth` & `user`    | [auth-user.md](../../../flex-be/docs/prd/modules/auth-user.md)       | [auth-user.md](modules/auth-user.md)       |  Spec Siap   |
+|   2    | `rbac`             | [rbac.md](../../../flex-be/docs/prd/modules/rbac.md)                 | `modules/rbac.md`                          | Belum dibuat |
+|   3    | `material` & `uom` | [material-uom.md](../../../flex-be/docs/prd/modules/material-uom.md) | [material-uom.md](modules/material-uom.md) |  Spec Siap   |
+|   4    | `supplier`         | [supplier.md](../../../flex-be/docs/prd/modules/supplier.md)         | `modules/supplier.md`                      | Belum dibuat |
+|   5    | `customer`         | [customer.md](../../../flex-be/docs/prd/modules/customer.md)         | `modules/customer.md`                      | Belum dibuat |
+|   6    | `inventory`        | [inventory.md](../../../flex-be/docs/prd/modules/inventory.md)       | `modules/inventory.md`                     | Belum dibuat |
+|   7    | `purchase`         | [purchase.md](../../../flex-be/docs/prd/modules/purchase.md)         | `modules/purchase.md`                      | Belum dibuat |
+|   8    | `sales`            | [sales.md](../../../flex-be/docs/prd/modules/sales.md)               | `modules/sales.md`                         | Belum dibuat |
+|   9    | `dashboard`        | Agregasi `inventory`, `purchase`, `sales`                            | `modules/dashboard.md`                     | Belum dibuat |

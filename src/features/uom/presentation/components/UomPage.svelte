@@ -1,17 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
-	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import { Alert } from 'dystopia-linear-lib/components/alert';
 	import { Badge } from 'dystopia-linear-lib/components/badge';
-	import {
-		Breadcrumb,
-		BreadcrumbItem,
-		BreadcrumbLink,
-		BreadcrumbList,
-		BreadcrumbPage,
-		BreadcrumbSeparator
-	} from 'dystopia-linear-lib/components/breadcrumb';
 	import { Button } from 'dystopia-linear-lib/components/button';
 	import { Card } from 'dystopia-linear-lib/components/card';
 	import { EmptyState } from 'dystopia-linear-lib/components/empty-state';
@@ -59,31 +49,18 @@
 </script>
 
 <div class="flex w-full flex-col gap-6">
-	<Breadcrumb>
-		<BreadcrumbList>
-			<BreadcrumbItem>
-				<BreadcrumbLink
-					href="/settings"
-					onclick={(event: MouseEvent) => {
-						event.preventDefault();
-						void goto(resolve('/(app)/settings'));
-					}}
-				>
-					Pengaturan
-				</BreadcrumbLink>
-			</BreadcrumbItem>
-			<BreadcrumbSeparator />
-			<BreadcrumbItem>
-				<BreadcrumbPage>Satuan (UoM)</BreadcrumbPage>
-			</BreadcrumbItem>
-		</BreadcrumbList>
-	</Breadcrumb>
-
-	<header class="space-y-1">
-		<Typography variant="h2" as="h1">Satuan (UoM)</Typography>
-		<Typography variant="muted" as="p">
-			Kelola kamus satuan global yang digunakan sebagai satuan dasar dan konversi material.
-		</Typography>
+	<header class="flex items-start gap-3.5">
+		<div
+			class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-foreground shadow-2xs"
+		>
+			<IconRuler class="size-5" />
+		</div>
+		<div class="space-y-1">
+			<Typography variant="h2" as="h1">Satuan</Typography>
+			<Typography variant="muted" as="p">
+				Kelola kamus satuan global yang digunakan sebagai satuan dasar dan konversi material.
+			</Typography>
+		</div>
 	</header>
 
 	<div class="flex flex-col gap-3">

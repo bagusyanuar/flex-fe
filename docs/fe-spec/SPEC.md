@@ -31,13 +31,16 @@ Mengikuti pola **Lean Operational Sidebar** dan **Settings Hub** pada [layout-st
 
 ### 2.2. Operational Sidebar Routes (`(app)`)
 
-| Menu Sidebar   | Route Utama   | Sub-Route / Tab yang Direncanakan                                                                            | Modul BE Terkait                                          |
-| :------------- | :------------ | :----------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------- |
-| **Dashboard**  | `/dashboard`  | Ringkasan stok menipis, ringkasan pembelian & penjualan, hutang/piutang jatuh tempo                          | `inventory`, `purchase`, `sales`                          |
-| **Inventory**  | `/inventory`  | Stok saat ini (`qty_on_hand` & _low stock_), Kartu Stok (_Stock Ledger_), _Stock Adjustment_, _Stock Opname_ | `inventory`                                               |
-| **Pembelian**  | `/purchasing` | Daftar Direct Purchase, Buat/Detail Pembelian, Riwayat & Input Pembayaran Hutang (AP)                        | `purchase`                                                |
-| **Penjualan**  | `/sales`      | Daftar Direct Sales B2B, Buat/Detail Penjualan, Riwayat & Input Pembayaran Piutang (AR)                      | `sales`                                                   |
-| **Pengaturan** | `/settings`   | Hub page berisi kartu navigasi ke seluruh master data & sistem (difilter oleh RBAC)                          | `material`, `uom`, `supplier`, `customer`, `user`, `rbac` |
+| Grup          | Menu Sidebar             | Route Utama         | Pola & Isi Utama                                                                     | Modul BE Terkait                                          |
+| :------------ | :----------------------- | :------------------ | :----------------------------------------------------------------------------------- | :-------------------------------------------------------- |
+| _(Top)_       | **Dashboard**            | `/dashboard`        | Ringkasan stok menipis, ringkasan pembelian & penjualan, hutang/piutang jatuh tempo  | `inventory`, `purchase`, `sales`                          |
+| **TRANSAKSI** | **Pembelian**            | `/purchasing`       | Direct page: daftar Direct Purchase, buat/detail pembelian, pembayaran hutang (AP)   | `purchase`                                                |
+| **TRANSAKSI** | **Penjualan**            | `/sales`            | Direct page: daftar Direct Sales B2B, buat/detail penjualan, pembayaran piutang (AR) | `sales`                                                   |
+| **STOK**      | **Stok Bahan**           | `/inventory`        | Direct page: stok aktual (`qty_on_hand`) & peringatan stok menipis (_low stock_)     | `inventory`                                               |
+| **STOK**      | **Kartu Stok**           | `/inventory/ledger` | Direct page: riwayat mutasi stok masuk/keluar (_immutable stock ledger_)             | `inventory`                                               |
+| **STOK**      | **Opname & Penyesuaian** | `/inventory/opname` | Direct page: pencatatan & persetujuan _Stock Opname_ dan _Stock Adjustment_          | `inventory`                                               |
+| **LAPORAN**   | **Laporan**              | `/reports`          | Hub page menuju laporan stok, pembelian/hutang, dan penjualan/piutang                | `inventory`, `purchase`, `sales`                          |
+| **SISTEM**    | **Pengaturan**           | `/settings`         | Hub page berisi kartu navigasi ke seluruh master data & sistem (difilter oleh RBAC)  | `material`, `uom`, `supplier`, `customer`, `user`, `rbac` |
 
 ### 2.3. Settings Hub Sub-Routes (`/settings/*`)
 

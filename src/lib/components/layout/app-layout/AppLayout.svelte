@@ -39,6 +39,7 @@
 		isDark?: boolean;
 		onToggleTheme?: () => void;
 		onNavigate?: (href: string) => void;
+		onChangePassword?: () => void;
 		onLogout?: () => void;
 		children: Snippet;
 	}
@@ -61,6 +62,7 @@
 		isDark,
 		onToggleTheme,
 		onNavigate,
+		onChangePassword,
 		onLogout,
 		children
 	}: AppLayoutProps = $props();
@@ -115,6 +117,7 @@
 		{user}
 		{version}
 		{onNavigate}
+		{onChangePassword}
 		{onLogout}
 	/>
 

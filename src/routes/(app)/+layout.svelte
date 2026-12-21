@@ -1,15 +1,23 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { AppLayout } from '$lib/components/layout/app-layout';
+	import { useQueryClient } from '@tanstack/svelte-query';
 	import { Typography } from 'dystopia-linear-lib/components/typography';
-	import { themeStore } from '$lib/shared/presentation/theme.store.svelte';
+	import { authStore } from '$features/auth/presentation/auth.store.svelte';
+	import ChangePasswordModal from '$features/auth/presentation/components/ChangePasswordModal.svelte';
+	import { AppLayout } from '$lib/components/layout/app-layout';
 	import { pageTitleStore } from '$lib/shared/presentation/page-title.store.svelte';
+	import { themeStore } from '$lib/shared/presentation/theme.store.svelte';
 	import { appNavSections } from './app.nav';
+	import type { LayoutProps } from './$types';
 
-	let { children } = $props();
+	let { children }: LayoutProps = $props();
+
+	const queryClient = useQueryClient();
 
 	let collapsed = $state(false);
+	let changePasswordOpen = $state(false);
 
 	const brand = {
 		initial: 'FX',
@@ -17,11 +25,22 @@
 		subtitle: 'Material Inventory & Trading'
 	};
 
-	const currentUser = {
-		initials: 'AD',
-		name: 'Admin Gudang',
-		subtitle: 'admin@flexprinting.id'
-	};
+	const currentUser = $derived({
+		initials: authStore.initials,
+		name: authStore.user?.name ?? 'Pengguna',
+		subtitle: authStore.user?.email ?? authStore.user?.username ?? ''
+	});
+
+	async function handleLogout(): Promise<void> {
+		await authStore.logout();
+		queryClient.clear();
+		await goto(resolve('/(auth)/login'));
+	}
+
+	async function handlePasswordChanged(): Promise<void> {
+		queryClient.clear();
+		await goto(resolve('/(auth)/login'));
+	}
 </script>
 
 <AppLayout
@@ -33,7 +52,12 @@
 	version="0.1.0"
 	isDark={themeStore.isDark}
 	onToggleTheme={() => themeStore.toggle()}
-	onNavigate={(href) => goto(href)}
+	onNavigate={(href: string) => {
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		void goto(href);
+	}}
+	onChangePassword={() => (changePasswordOpen = true)}
+	onLogout={handleLogout}
 >
 	{#snippet title()}
 		<Typography variant="h4" as="span" class="truncate text-sm font-medium text-foreground">
@@ -43,3 +67,5 @@
 
 	{@render children()}
 </AppLayout>
+
+<ChangePasswordModal bind:open={changePasswordOpen} onSuccess={handlePasswordChanged} />

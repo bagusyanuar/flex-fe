@@ -16,6 +16,7 @@
 	import { HoverCard } from 'dystopia-linear-lib/components/hover-card';
 	import { cn } from 'dystopia-linear-lib/utils/cn';
 	import IconChevronsUpDown from '~icons/lucide/chevrons-up-down';
+	import IconKeyRound from '~icons/lucide/key-round';
 	import IconLogOut from '~icons/lucide/log-out';
 
 	import {
@@ -46,6 +47,7 @@
 		collapsed?: boolean;
 		version?: string;
 		onNavigate?: (href: string) => void;
+		onChangePassword?: () => void;
 		onLogout?: () => void;
 	}
 
@@ -58,8 +60,11 @@
 		collapsed = $bindable(false),
 		version,
 		onNavigate,
+		onChangePassword,
 		onLogout
 	}: AppSidebarProps = $props();
+
+	let userMenuOpen = $state(false);
 
 	function navigate(href: string): void {
 		activeHref = href;
@@ -264,6 +269,7 @@
 
 	<SidebarFooter class="border-t-0 p-tight!">
 		<Popover
+			bind:open={userMenuOpen}
 			placement="right-end"
 			offset={8}
 			classes={{
@@ -299,9 +305,25 @@
 				<span class="text-xs font-light text-foreground-subtle">{user.subtitle}</span>
 			</div>
 			<div class="border-t border-border p-tight">
+				{#if onChangePassword}
+					<button
+						type="button"
+						onclick={() => {
+							userMenuOpen = false;
+							onChangePassword();
+						}}
+						class="flex w-full cursor-pointer items-center gap-tight rounded-md px-compact py-control-y text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+					>
+						<IconKeyRound class="size-4 text-foreground-subtle" />
+						Ubah Password
+					</button>
+				{/if}
 				<button
 					type="button"
-					onclick={() => onLogout?.()}
+					onclick={() => {
+						userMenuOpen = false;
+						onLogout?.();
+					}}
 					class="flex w-full cursor-pointer items-center gap-tight rounded-md px-compact py-control-y text-sm font-medium text-red-600 transition-colors duration-150 hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-red-400"
 				>
 					<IconLogOut class="size-4" />

@@ -1,22 +1,18 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
 	import { Alert } from 'dystopia-linear-lib/components/alert';
+	import { Badge } from 'dystopia-linear-lib/components/badge';
 	import { Button } from 'dystopia-linear-lib/components/button';
 	import { Dialog } from 'dystopia-linear-lib/components/dialog';
 	import { Separator } from 'dystopia-linear-lib/components/separator';
 	import { Skeleton } from 'dystopia-linear-lib/components/skeleton';
-	import {
-		Table,
-		TableBody,
-		TableCell,
-		TableHead,
-		TableHeader,
-		TableRow
-	} from 'dystopia-linear-lib/components/table';
 	import { Typography } from 'dystopia-linear-lib/components/typography';
 	import IconAlertCircle from '~icons/lucide/alert-circle';
+	import IconBarcode from '~icons/lucide/barcode';
 	import IconCirclePlus from '~icons/lucide/circle-plus';
-	import IconPencil from '~icons/lucide/pencil';
+	import IconLayers from '~icons/lucide/layers';
+	import IconRuler from '~icons/lucide/ruler';
+	import IconTag from '~icons/lucide/tag';
 	import { materialKeys } from '../../application/material.usecases';
 	import type { MaterialVariant } from '../../domain/material.entity';
 	import { materialUseCases } from '../../infrastructure/material.container';
@@ -92,11 +88,23 @@
 			{@const product = detailQuery.data}
 			<div class="rounded-lg border border-border bg-surface-subtle p-4">
 				<div class="flex flex-wrap items-start justify-between gap-3">
-					<div class="space-y-1">
-						<Typography variant="h3" as="h3">{product.name}</Typography>
-						<Typography variant="small" as="p" class="text-foreground-muted">
-							Kategori: {product.categoryName} · Brand: {product.brandName}
+					<div class="space-y-1.5">
+						<Typography variant="h3" as="h3" class="font-bold! text-primary!">
+							{product.name}
 						</Typography>
+						<div class="flex flex-wrap items-center gap-1.5">
+							<Badge variant="outline" class="border-primary/25 bg-primary/10 text-primary">
+								<IconLayers class="size-3 shrink-0" />
+								{product.categoryName}
+							</Badge>
+							<Badge
+								variant="outline"
+								class="border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/25 dark:bg-sky-500/10 dark:text-sky-300"
+							>
+								<IconTag class="size-3 shrink-0" />
+								{product.brandName}
+							</Badge>
+						</div>
 					</div>
 
 					<Button
@@ -128,43 +136,51 @@
 						</Typography>
 					</div>
 				{:else}
-					<Table>
-						<TableHeader>
-							<TableRow>
-								<TableHead>SKU</TableHead>
-								<TableHead>Varian</TableHead>
-								<TableHead>Satuan</TableHead>
-								<TableHead class="text-right">Harga Jual</TableHead>
-								<TableHead class="w-16 text-center">Aksi</TableHead>
-							</TableRow>
-						</TableHeader>
-						<TableBody>
-							{#each product.variants as variant (variant.id)}
-								<TableRow>
-									<TableCell class="font-medium text-foreground">{variant.sku}</TableCell>
-									<TableCell class="text-foreground-muted">{variant.variantName}</TableCell>
-									<TableCell class="text-foreground-muted">{variant.baseUomName}</TableCell>
-									<TableCell class="text-right tabular-nums">
-										{currencyFormatter.format(variant.baseSellPrice)}
-									</TableCell>
-									<TableCell class="text-center">
-										<Button
-											type="button"
-											variant="ghost"
-											size="sm"
-											aria-label="Edit varian {variant.sku}"
-											onclick={() => {
-												open = false;
-												onEditVariant(variant);
-											}}
+					<div class="space-y-2.5">
+						{#each product.variants as variant (variant.id)}
+							<button
+								type="button"
+								onclick={() => {
+									open = false;
+									onEditVariant(variant);
+								}}
+								aria-label="Edit varian {variant.sku}"
+								class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-surface p-3.5 text-left transition-colors hover:border-primary/40 hover:bg-surface-subtle/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+							>
+								<div class="min-w-0 space-y-1.5">
+									<Typography variant="body" as="p" class="truncate font-semibold text-foreground!">
+										{variant.variantName}
+									</Typography>
+									<div class="flex flex-wrap items-center gap-1.5">
+										<Badge variant="outline" class="border-primary/25 bg-primary/10 text-primary">
+											<IconBarcode class="size-3 shrink-0" />
+											{variant.sku}
+										</Badge>
+										<Badge
+											variant="outline"
+											class="border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/25 dark:bg-orange-500/10 dark:text-orange-300"
 										>
-											<IconPencil class="size-3.5" />
-										</Button>
-									</TableCell>
-								</TableRow>
-							{/each}
-						</TableBody>
-					</Table>
+											<IconRuler class="size-3 shrink-0" />
+											{variant.baseUomName}
+										</Badge>
+									</div>
+								</div>
+
+								<div class="shrink-0 text-right">
+									<Typography
+										variant="body"
+										as="p"
+										class="font-semibold text-primary! tabular-nums"
+									>
+										{currencyFormatter.format(variant.baseSellPrice)}
+									</Typography>
+									<Typography variant="small" as="p" class="text-foreground-subtle!">
+										per {variant.baseUomName}
+									</Typography>
+								</div>
+							</button>
+						{/each}
+					</div>
 				{/if}
 			</div>
 		{/if}

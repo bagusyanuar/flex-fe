@@ -636,8 +636,16 @@
 											</span>
 										</div>
 									</TableCell>
-									<TableCell class="text-center font-medium text-foreground tabular-nums">
-										{item.variantCount}
+									<TableCell class="text-center">
+										<button
+											type="button"
+											onclick={() => materialPage.openProductDetailModal(item.id)}
+											aria-label="Lihat {item.variantCount} item pada {item.name}"
+											title="Lihat daftar item"
+											class="inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-full border border-border bg-surface-subtle px-1.5 text-xs font-semibold text-foreground tabular-nums transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+										>
+											{item.variantCount}
+										</button>
 									</TableCell>
 									<TableCell class="text-center">
 										<span

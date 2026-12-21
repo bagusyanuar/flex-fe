@@ -52,6 +52,8 @@ Seluruh sub-halaman di bawah `/settings/*` wajib memiliki breadcrumb/back-link (
 | `/settings/users`     | Manajemen Pengguna & Reset Password            | `user`           |
 | `/settings/roles`     | Manajemen Role & Permission Checklist (`RBAC`) | `rbac`           |
 
+> **Catatan Tuning UI (Pending):** Layout `/settings` hub page saat ini masih perlu di-tuning lebih lanjut di iterasi berikutnya (terutama komposisi dan karakter visual kartu agar tidak terasa generik).
+
 ---
 
 ## 3. Konvensi Lintas Modul (FE Patterns)

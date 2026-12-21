@@ -334,7 +334,7 @@ Unless custom inline row actions are explicitly requested, every data table's ac
   - Header shows only `{#snippet title()}` (omit `{#snippet description()}`), with `classes={{ trigger: 'hidden', overlay: 'bg-overlay! backdrop-blur-sm', content: 'p-0!', title: 'px-surface py-4 pr-12', body: 'mt-0!', close: 'top-3 right-4' }}`.
   - Separate header, form body (`space-y-4 p-surface`), and footer (`flex justify-end gap-cozy px-surface py-4`) with full-width `<Separator />` components.
   - Mark required fields with `<Label required>` (`*`).
-  - Report submit/API errors via `toast.danger(title, { description })` rather than an inline `<Alert>` banner above the form (keep `<HelperText invalid>` for per-field validation).
+  - Report submit/API errors via `toast.danger(title, { description })` rather than an inline `<Alert>` banner above the form (keep `<HelperText invalid class="text-xs">` for per-field validation — the library's default `text-sm` matches the label/input size and reads too heavy).
 - **Delete Confirmation Dialog:** Follow `src/features/uom/presentation/components/UomDeleteDialog.svelte`:
   - Use `classes={{ trigger: 'hidden', overlay: 'bg-overlay! backdrop-blur-sm', title: 'relative pl-13', description: 'pl-13' }}` with a `size-10 rounded-lg border border-danger/20 bg-danger/10 text-danger` `IconTrash2` badge positioned at `top-0.5 left-0` inside `{#snippet title()}` beside the title and description.
 

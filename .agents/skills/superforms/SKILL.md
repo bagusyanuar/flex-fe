@@ -262,5 +262,5 @@ Both variants share the rest:
 - [ ] The component actually reads and renders `form.message` — or there's a documented reason it can't fail outside Zod
 - [ ] Submit trigger matches where the button lives (native `type="submit"` inside `<form>`, explicit `submit()` outside it)
 - [ ] Edit/create forms reset via `form.reset({ data })` in `openCreate`/`openEdit`, driven by an `$effect` on the open signal — not the click handler
-- [ ] Every field has `id`, `name`, `bind:value`, `invalid={Boolean($errors.x)}`, `{...$constraints.x}`, and a `HelperText`
+- [ ] Every field has `id`, `name`, `bind:value`, `invalid={Boolean($errors.x)}`, `{...$constraints.x}`, and a `<HelperText invalid class="text-xs">` (never omit `class="text-xs"` — the library's default `text-sm` is too large)
 - [ ] Schema lives in `domain/<feature>.schema.ts`, pinned with `satisfies`

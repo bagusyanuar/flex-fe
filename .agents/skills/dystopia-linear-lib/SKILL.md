@@ -299,6 +299,12 @@ Same division of responsibility as the local primitive: you construct the TanSta
 
 The `expandedRow` snippet only fires for rows where `row.getIsExpanded()` is true, and only if the table composes `rowExpandingFeature` — a table without it renders exactly as before, nothing to opt out of.
 
+## Page Header & Navbar Breadcrumb Standard
+
+- **Breadcrumbs live in the Navbar, never inside page content:** Sub-pages set breadcrumbs via `pageTitleStore.set(title, [{ label, href }, { label }])` so `(app)/+layout.svelte` renders `<Breadcrumb>` in the sticky Navbar; top-level pages call `pageTitleStore.set(title)` with no breadcrumbs.
+- **Index/List pages:** Display the module's icon inside a `size-10 rounded-lg border border-border bg-surface shadow-2xs` box to the left of the page title (`h2 as="h1"`) and description (`muted`), as in `UomPage.svelte`.
+- **Sub-pages (Create / Edit / Detail):** Replace the module icon box in the exact same `size-10` left slot with a back button using `IconChevronLeft` (`~icons/lucide/chevron-left`) that navigates back to the parent index route.
+
 ## Table List Page & Status Chip Standard
 
 Unless a custom layout is explicitly requested, every CRUD/list page using `Table` follows the reference pattern in `src/features/uom/presentation/components/UomPage.svelte`:

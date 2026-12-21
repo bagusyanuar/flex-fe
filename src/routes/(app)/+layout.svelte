@@ -10,6 +10,7 @@
 	import { pageTitleStore } from '$lib/shared/presentation/page-title.store.svelte';
 	import { themeStore } from '$lib/shared/presentation/theme.store.svelte';
 	import { appNavSections } from './app.nav';
+	import { buildSettingsCommandItems } from './settings/settings.items';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -31,6 +32,11 @@
 		subtitle: authStore.user?.email ?? authStore.user?.username ?? ''
 	});
 
+	const extraCommands = buildSettingsCommandItems((href: string) => {
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		void goto(href);
+	});
+
 	async function handleLogout(): Promise<void> {
 		await authStore.logout();
 		queryClient.clear();
@@ -45,6 +51,7 @@
 
 <AppLayout
 	sections={appNavSections}
+	{extraCommands}
 	{brand}
 	user={currentUser}
 	activeHref={page.url.pathname}

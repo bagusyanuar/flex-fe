@@ -43,27 +43,59 @@ Semua halaman berada langsung di bawah `/settings/*` (hierarki dangkal, 1 klik d
 
 ### 2.4. Katalog Material (`/settings/materials`)
 
-Mengakomodasi arsitektur 2 lapis (`products` + `materials`) dalam 1 halaman dengan 2 tab:
+Mengakomodasi arsitektur 2 lapis (**Produk Induk** `products` + **Varian SKU** `materials`) dalam 1 halaman dengan breadcrumb `Pengaturan / Katalog Material` dan 2 tab:
 
-1. **Tab 1: Varian SKU (`materials`) — Default**
-   - **Tabel**: SKU, Nama Produk & Varian, Kategori, Brand, Tipe (`ROLL`/`SHEET`/`INK`/`CONSUMABLE`), Satuan Dasar (`base_uom`), Harga Jual Dasar (`base_sell_price`), Stok Min (`min_stock`), Status, Aksi.
-   - **Filter**: Search (`sku`/nama), `material_type`, `category_id`, `brand_id`, `status`.
-   - **Detail / Edit Varian (Drawer atau Modal)**:
-     - Data utama: `product_id`, `sku`, `variant_name`, `base_uom_id` (dikunci/disabled jika sudah ada stok/transaksi), `base_sell_price`, `min_stock`.
-     - **Spesifikasi Teknis Dinamis** berdasarkan `material_type` produk induk:
-       - `ROLL`: `width_cm`, `length_m`, `gsm`, `finish`, `color`
-       - `SHEET`: `width_cm`, `height_cm`, `thickness_mm`, `gsm`, `finish`, `color`
-       - `INK`: `volume_ml`, `color`, `ink_type`, `printhead_type`
-       - `CONSUMABLE`: `weight_gr`, `width_cm`, `length_m`, `color`
-     - **Section Konversi UoM (`PUT /materials/:id/conversions`)**:
-       - Tabel mini daftar satuan konversi selain `base_uom`: UoM (`uoms/lookup`), `conversion_factor` (`1 <uom> = X <base_uom>`), `sell_price` (opsional), toggle `is_default_purchase` & `is_default_sales`.
-2. **Tab 2: Produk Induk (`products`)**
-   - **Tabel**: Kode, Nama Produk, Kategori, Brand, Tipe Material, Jumlah Varian, Status, Aksi.
-   - **Form Buat Produk + Varian Sekaligus (`POST /products`)**:
-     - Memilih `category_id`, `brand_id`, `material_type`, `name`, `code`, `description`.
-     - Dapat langsung menambahkan 1 atau lebih baris varian (`sku`, `variant_name`, `base_uom_id`, `base_sell_price`, `min_stock`) dalam satu submit.
-   - **Detail Produk (`GET /products/:id`)**:
-     - Menampilkan daftar varian milik produk tersebut + tombol cepat **Tambah Varian** (`POST /materials`).
+> **Prinsip Operasional:** Item yang masuk ke stok gudang, keranjang Pembelian (PO), dan keranjang Penjualan (SO) adalah **Varian SKU (`materials`)**, bukan Produk Induk (`products`).
+
+#### A. Tab 1: Item Material (`materials`) — _Default Tab_
+
+- **Tabel** (TanStack Table, manual pagination):
+  - Kolom: `SKU`, `Produk & Varian`, `Kategori / Brand`, `Satuan` (`base_uom`), `Harga Jual Dasar` (`Rp`, `tabular-nums`), `Stok Min`, `Status` (`ACTIVE`/`INACTIVE`), `Aksi`.
+- **Filter & Pencarian**:
+  - Search (`sku`, nama produk, atau `variant_name`).
+  - Filter `category_id` (Combobox `/categories/lookup`).
+  - Filter `brand_id` (Combobox `/brands/lookup`).
+  - Filter `status` (`Semua`, `ACTIVE`, `INACTIVE`).
+- **Aksi Utama & Baris**:
+  - Tombol `Tambah Varian`: membuka form tambah item material untuk Grup Produk yang sudah ada (`product_id` dipilih dari `/products/lookup`).
+  - Aksi baris: **Edit / Kelola Konversi**, **Toggle Status** (`PATCH /materials/:id/status`), **Hapus** dengan dialog konfirmasi (`DELETE /materials/:id`).
+- **Form Tambah / Edit Item Material (Modal Bertab)**:
+  1. **Info Utama**:
+     - `product_id` (wajib, Combobox `/products/lookup`; _disabled_ saat mode Edit).
+     - `sku` (wajib, unik; tersedia helper auto-suggest opsional dari nama produk + nama varian yang tetap bisa diedit).
+     - `variant_name` (wajib, misal `"3.2m × 70m Glossy"` atau `"Cyan 1000 ml"`).
+     - `base_uom_id` (wajib, Combobox `/uoms/lookup`; **dikunci/disabled** jika item sudah memiliki stok atau riwayat transaksi).
+     - `base_sell_price` (wajib, angka `>= 0` dalam `IDR`).
+     - `min_stock` (wajib, angka `>= 0` dalam `base_uom`).
+  2. **Konversi UoM (`PUT /materials/:id/conversions`)**:
+     - Tabel mini untuk satuan alternatif selain `base_uom`:
+       - `uom_id` (Combobox `/uoms/lookup`; tidak boleh sama dengan `base_uom_id` dan tidak boleh duplikat dalam 1 SKU).
+       - `conversion_factor` (wajib `> 0`, artinya `1 <uom> = X <base_uom>`).
+       - `sell_price` (opsional; jika kosong, harga otomatis mengikuti `conversion_factor × base_sell_price`).
+       - `is_default_purchase` (maksimal 1 UoM per SKU; dipakai sebagai satuan awal di keranjang Purchase).
+       - `is_default_sales` (maksimal 1 UoM per SKU; dipakai sebagai satuan awal di keranjang Sales).
+
+> **Catatan Fase 2:** `material_type` (`ROLL`/`SHEET`/`INK`/`CONSUMABLE`) dan form spesifikasi teknis dinamis ditunda ke Fase 2 saat fitur slitting/meteran dan batch tinta mulai diaktifkan.
+
+#### B. Tab 2: Grup Produk (`products`)
+
+- **Tabel** (TanStack Table, manual pagination):
+  - Kolom: `Produk` (Nama Produk + deskripsi ringkas `Kategori · Brand`), `Item`, `Status`, `Aksi`.
+- **Filter & Pencarian**:
+  - Search (`name`), plus Popover Filter (`status`, `category_id`, `brand_id`).
+- **Form Buat Grup Produk + Item Awal (`POST /products`)**:
+  - Data Grup Produk: `name`, `category_id` (`/categories/lookup`), `brand_id` (`/brands/lookup`), `description` (opsional).
+  - Baris Item Awal (minimal 1 baris, bisa tambah/hapus baris dinamis): `sku`, `variant_name`, `base_uom_id`, `base_sell_price`, `min_stock`.
+- **Detail Produk (`GET /products/:id`)**:
+  - Menampilkan ringkasan Produk Induk dan daftar Varian SKU miliknya.
+  - Menyediakan tombol cepat **Tambah Varian** (`POST /materials`) dengan `product_id` yang sudah terisi otomatis.
+- **Aksi Baris**: Detail, Edit Produk (`PUT /products/:id`), Toggle Status (`PATCH /products/:id/status`), Hapus dengan dialog konfirmasi (`DELETE /products/:id`).
+
+#### C. States & Validasi UI
+
+- Setiap tabel dan detail view wajib menangani `loading` (`Skeleton`), `empty` (`EmptyState`), dan `error` state dengan tombol coba lagi.
+- Tombol submit menggunakan `isLoading` dan disabled selama request berjalan.
+- Validasi form menggunakan `sveltekit-superforms` + Zod v4 (`SPA` mode), dan seluruh response API divalidasi via `parseApiResponse`.
 
 ---
 

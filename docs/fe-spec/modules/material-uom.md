@@ -11,9 +11,9 @@ Semua halaman berada langsung di bawah `/settings/*` (hierarki dangkal, 1 klik d
 
 | Route                  | Fokus Halaman                                                                                                                                    | Modul BE   |
 | :--------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- | :--------- |
-| `/settings/uom`        | Kamus satuan global (`code`, `name`, `allow_decimal`, `status`)                                                                                  | `uom`      |
-| `/settings/categories` | Hierarki kategori bahan (`parent_id`, `code`, `name`, `status`)                                                                                  | `material` |
-| `/settings/brands`     | Daftar merek/pabrikan (`code`, `name`, `status`)                                                                                                 | `material` |
+| `/settings/uom`        | Kamus satuan global (`name`, `description`, `status`)                                                                                            | `uom`      |
+| `/settings/categories` | Hierarki kategori bahan (`parent_id`, `name`, `description`, `status`)                                                                           | `material` |
+| `/settings/brands`     | Daftar merek/pabrikan (`name`, `description`, `status`)                                                                                          | `material` |
 | `/settings/materials`  | Katalog Material 2 lapis: tab **Varian SKU** (`materials`) & **Produk Induk** (`products`), termasuk spesifikasi teknis dan konversi UoM per SKU | `material` |
 
 ---
@@ -22,23 +22,23 @@ Semua halaman berada langsung di bawah `/settings/*` (hierarki dangkal, 1 klik d
 
 ### 2.1. Satuan (UoM) (`/settings/uom`)
 
-- **Tabel**: Kode (`ROLL`, `DUS`), Nama, Izinkan Desimal (`allow_decimal`), Status (`ACTIVE`/`INACTIVE`), Aksi.
+- **Tabel**: Nama Satuan, Deskripsi, Status (`ACTIVE`/`INACTIVE`), Aksi.
 - **Filter**: Search + Filter Status.
-- **Form Modal (Create/Edit)**: `code` (uppercase), `name`, `description` (opsional), `allow_decimal` (switch/checkbox).
+- **Form Modal (Create/Edit)**: `name` (label `"Nama"`, wajib), `description` (opsional).
 - **Aksi Baris**: Edit, Toggle Status (`PATCH /uoms/:id/status`), Hapus dengan dialog konfirmasi (`DELETE /uoms/:id`).
 
 ### 2.2. Kategori (`/settings/categories`)
 
-- **Tabel**: Kode, Nama, Induk Kategori (`parent_id`), Status, Aksi.
+- **Tabel**: Nama Kategori, Induk Kategori (`parent_id`), Deskripsi, Status, Aksi.
 - **Filter**: Search + Filter Status + Filter Parent.
-- **Form Modal (Create/Edit)**: `parent_id` (Combobox dari `/categories/lookup`, opsional), `code`, `name`, `description`.
+- **Form Modal (Create/Edit)**: `name` (label `"Nama"`, wajib), `parent_id` (Combobox dari `/categories/lookup` dengan info tooltip), `description` (opsional).
 - **Aksi Baris**: Edit, Toggle Status, Hapus dengan konfirmasi.
 
 ### 2.3. Merek / Brand (`/settings/brands`)
 
-- **Tabel**: Kode, Nama, Status, Aksi.
+- **Tabel**: Nama Merek, Deskripsi, Status, Aksi.
 - **Filter**: Search + Filter Status.
-- **Form Modal (Create/Edit)**: `code`, `name`, `description`.
+- **Form Modal (Create/Edit)**: `name` (label `"Nama"`, wajib), `description` (opsional).
 - **Aksi Baris**: Edit, Toggle Status, Hapus dengan konfirmasi.
 
 ### 2.4. Katalog Material (`/settings/materials`)

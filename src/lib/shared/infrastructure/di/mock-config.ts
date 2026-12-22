@@ -6,5 +6,6 @@ export const MOCK_FLAGS = {
 	category: true,
 	material: true,
 	supplier: true,
-	customer: true
+	customer: true,
+	purchase: true
 } as const;

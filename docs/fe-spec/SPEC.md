@@ -90,6 +90,6 @@ Spec detail per modul dibuat tepat sebelum modul tersebut mulai dikerjakan.
 |   4    | `supplier`         | [supplier.md](../../../flex-be/docs/prd/modules/supplier.md)         | `modules/supplier.md`                      | Belum dibuat |
 |   5    | `customer`         | [customer.md](../../../flex-be/docs/prd/modules/customer.md)         | `modules/customer.md`                      | Belum dibuat |
 |   6    | `inventory`        | [inventory.md](../../../flex-be/docs/prd/modules/inventory.md)       | `modules/inventory.md`                     | Belum dibuat |
-|   7    | `purchase`         | [purchase.md](../../../flex-be/docs/prd/modules/purchase.md)         | `modules/purchase.md`                      | Belum dibuat |
+|   7    | `purchase`         | [purchase.md](../../../flex-be/docs/prd/modules/purchase.md)         | [purchase.md](modules/purchase.md)         |  Draft Spec  |
 |   8    | `sales`            | [sales.md](../../../flex-be/docs/prd/modules/sales.md)               | `modules/sales.md`                         | Belum dibuat |
 |   9    | `dashboard`        | Agregasi `inventory`, `purchase`, `sales`                            | `modules/dashboard.md`                     | Belum dibuat |
